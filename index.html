@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lulu Bakery — прототип v0.3</title><style>:root{color-scheme:light;--paper:#faf8f3;--white:#fffdfa;--ink:#282420;--cocoa:#503326;--muted:#746e65;--line:#e7e0d7;--matcha:#52633a;--sand:#f0e6d7;--berry:#861d36;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#eae5dc;font-size:15px}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:2px solid #74864b;outline-offset:2px}button:disabled{opacity:.45;cursor:default}button{background:none;border:none}p,h1,h2{margin:0}h1{font-size:29px;font-weight:540;letter-spacing:-1.1px;line-height:1.15;color:var(--cocoa)}h2{font-size:17px;font-weight:620;letter-spacing:-.28px}small,.small{font-size:12px}.muted{color:var(--muted)}.nowrap{white-space:nowrap}.grow{flex:1;min-width:0;text-align:left}.app{max-width:560px;margin:auto;min-height:100dvh;background:var(--paper);position:relative;padding-bottom:85px}header{display:flex;align-items:center;justify-content:space-between;padding:21px 22px 17px;border-bottom:1px solid var(--line);background:var(--paper)}.wordmark{font-family:Georgia,serif;font-size:22px;font-weight:400;color:var(--cocoa);letter-spacing:2px;line-height:.95}.wordmark small{display:block;font-family:Arial,sans-serif;font-size:8px;letter-spacing:3.5px;text-align:center;margin-top:8px}.demo{font-size:9px;letter-spacing:1.6px;font-weight:600;color:#746e65;border:1px solid var(--line);border-radius:3px;padding:5px 7px}main{padding:23px 20px 22px}.heading{margin-bottom:22px}.heading p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:7px}.back{display:flex;align-items:center;gap:4px;color:var(--muted);padding:0 0 16px;font-size:13px}.summary,.load{padding:19px 18px;border-radius:11px;background:#f1e8dc;border:1px solid #e8dbca;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:550}.metric-row{display:grid;grid-template-columns:1fr 1fr;margin-top:13px}.metric-row button{text-align:left;padding:0 10px 0 0;display:flex;flex-direction:column;gap:5px}.metric-row button+button{border-left:1px solid #d9cbbd;padding-left:18px}.metric-row b,.big{font-size:35px;font-weight:500;letter-spacing:-1px;color:var(--cocoa);font-variant-numeric:tabular-nums}.metric-row span{font-size:13px;color:#5e4b40}.section-head,.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head{margin:24px 0 12px}.text-btn{font-size:12px;display:inline-flex;align-items:center;gap:3px;color:var(--cocoa);padding:6px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.order-card{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--white);text-align:left;display:block;margin-bottom:9px}.order-card strong{font-size:14px;font-weight:600}.order-title{align-items:flex-start;margin:11px 0 7px}.tag{display:inline-block;border-radius:4px;font-size:10px;font-weight:550;padding:5px 7px;white-space:nowrap;max-width:100%;line-height:1.2}.tag.berry{background:#f5e4e9;color:#7c2335}.tag.sand{background:#f1e4cf;color:#79552d}.tag.green{background:#e7eadc;color:#4e6136}.tag.neutral{background:#ece9e4;color:#625c53}.line-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:63px;padding:11px 0;border-bottom:1px solid var(--line)}.line-row strong,.product-row strong{display:block;font-size:14px;line-height:1.3;font-weight:590}.line-row small,.product-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.3}.icon-tile{display:grid;place-items:center;background:#f1eae0;border-radius:7px;width:40px;height:40px;flex:none;color:var(--cocoa);font-size:14px}.menu-list{border-top:1px solid var(--line)}.search{display:flex;gap:8px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin-bottom:12px;color:var(--muted)}.search input{width:100%;background:none;border:0;outline:none;font-size:14px;color:var(--ink)}.chips{display:flex;gap:7px;overflow:auto;padding-bottom:4px;margin-bottom:17px;scrollbar-width:none}.chips button{white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--white);padding:8px 11px;font-size:12px;color:var(--muted)}.chips button.active{background:var(--cocoa);color:white;border-color:var(--cocoa)}.empty,.hint{font-size:13px;color:var(--muted);line-height:1.5;padding:13px 0}.empty{border:1px dashed var(--line);border-radius:8px;padding:20px;text-align:center}.detail{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:15px}.detail h2{margin:11px 0 6px}.detail p{font-size:13px;color:var(--muted);line-height:1.45;margin:8px 0}.price{font-size:25px;letter-spacing:-.5px;font-weight:550;color:var(--cocoa);margin:13px 0}.detail dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:15px;font-size:13px}.detail dt{color:var(--muted)}.detail dd{margin:0;text-align:right}.primary,.outline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;border-radius:7px;padding:11px 13px;font-weight:550;font-size:13px;margin-top:10px}.primary{background:var(--cocoa);color:#fffdfa}.outline{border:1px solid #b8a89a;color:var(--cocoa);background:transparent}.compact{width:auto;margin:0}.load{background:#eaeddf;border-color:#d9dfca}.load .big{margin:10px 0;color:#405231}.load .big span{font-size:13px;letter-spacing:0}.load p{font-size:12px;color:#52633a;margin-top:12px}.bar{height:6px;background:#ccd4bd;overflow:hidden;border-radius:9px}.bar i{display:block;height:100%;background:#74864b;border-radius:9px}.product-row{display:flex;align-items:center;text-align:left;width:100%;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;min-height:70px}.thumb{width:47px;height:47px;border-radius:6px;object-fit:cover;flex:none}.placeholder{display:grid;place-items:center;background:#eee6dc;color:#9b8777}.product-price{font-size:12px;font-weight:600;white-space:nowrap}.inline-edit{display:flex;gap:8px;align-items:center;margin:10px 0}.inline-edit input{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;background:white}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo,.photo-add{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--white);min-height:132px}.photo img{width:100%;height:130px;object-fit:cover;display:block}.photo-actions{display:flex;justify-content:space-between;padding:6px}.photo-actions button{font-size:12px;padding:5px;color:var(--cocoa)}.photo-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-style:dashed;color:var(--cocoa);font-size:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:17px}.calendar button{display:flex;flex-direction:column;align-items:center;padding:9px 3px;border-radius:6px;gap:6px;background:var(--white);border:1px solid var(--line);font-size:15px}.calendar button small{font-size:10px;color:var(--muted)}.calendar button i{width:5px;height:5px;border-radius:50%;background:#c3b5a3}.calendar button.delivery i{background:#74864b}.calendar button.selected{background:var(--cocoa);color:white;border-color:var(--cocoa)}.calendar button.selected small{color:#e6d7c8}.stock-row{padding:15px 0;border-bottom:1px solid var(--line)}.stock-row strong{font-size:14px}.stock-row .spread+.spread{margin-top:8px}.stepper{display:flex;gap:10px}.stepper button{border:1px solid var(--line);border-radius:5px;width:35px;height:35px;font-size:20px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#503326;color:white;padding:12px 16px;border-radius:9px;font-size:12px;z-index:2;display:flex;align-items:center;gap:8px;width:max-content;max-width:90vw;box-shadow:0 3px 15px #50332620}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 7px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fffdf8;z-index:1}nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;color:#82776b;padding:5px 1px}nav button.current{color:var(--cocoa);font-weight:650}nav button.current svg{stroke-width:2.1}@media(min-width:700px){body{padding:18px 0}.app{border:1px solid var(--line);border-radius:13px;overflow:hidden;min-height:calc(100vh - 36px)}nav{border-radius:0 0 12px 12px;bottom:18px}}@media(max-width:360px){main{padding:20px 14px}.tag{font-size:9px}.order-card{padding:12px}.product-price{font-size:11px}.product-row{gap:7px}}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lulu Bakery — прототип v0.4</title><style>:root{color-scheme:light;--paper:#faf8f3;--white:#fffdfa;--ink:#282420;--cocoa:#503326;--muted:#746e65;--line:#e7e0d7;--matcha:#52633a;--sand:#f0e6d7;--berry:#861d36;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#eae5dc;font-size:15px}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:2px solid #74864b;outline-offset:2px}button:disabled{opacity:.45;cursor:default}button{background:none;border:none}p,h1,h2{margin:0}h1{font-size:29px;font-weight:540;letter-spacing:-1.1px;line-height:1.15;color:var(--cocoa)}h2{font-size:17px;font-weight:620;letter-spacing:-.28px}small,.small{font-size:12px}.muted{color:var(--muted)}.nowrap{white-space:nowrap}.grow{flex:1;min-width:0;text-align:left}.app{max-width:560px;margin:auto;min-height:100dvh;background:var(--paper);position:relative;padding-bottom:85px}header{display:flex;align-items:center;justify-content:space-between;padding:21px 22px 17px;border-bottom:1px solid var(--line);background:var(--paper)}.wordmark{font-family:Georgia,serif;font-size:22px;font-weight:400;color:var(--cocoa);letter-spacing:2px;line-height:.95}.wordmark small{display:block;font-family:Arial,sans-serif;font-size:8px;letter-spacing:3.5px;text-align:center;margin-top:8px}.demo{font-size:9px;letter-spacing:1.6px;font-weight:600;color:#746e65;border:1px solid var(--line);border-radius:3px;padding:5px 7px}main{padding:23px 20px 22px}.heading{margin-bottom:22px}.heading p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:7px}.back{display:flex;align-items:center;gap:4px;color:var(--muted);padding:0 0 16px;font-size:13px}.summary,.load{padding:19px 18px;border-radius:11px;background:#f1e8dc;border:1px solid #e8dbca;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:550}.metric-row{display:grid;grid-template-columns:1fr 1fr;margin-top:13px}.metric-row button{text-align:left;padding:0 10px 0 0;display:flex;flex-direction:column;gap:5px}.metric-row button+button{border-left:1px solid #d9cbbd;padding-left:18px}.metric-row b,.big{font-size:35px;font-weight:500;letter-spacing:-1px;color:var(--cocoa);font-variant-numeric:tabular-nums}.metric-row span{font-size:13px;color:#5e4b40}.section-head,.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head{margin:24px 0 12px}.text-btn{font-size:12px;display:inline-flex;align-items:center;gap:3px;color:var(--cocoa);padding:6px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.order-card{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--white);text-align:left;display:block;margin-bottom:9px}.order-card strong{font-size:14px;font-weight:600}.order-title{align-items:flex-start;margin:11px 0 7px}.tag{display:inline-block;border-radius:4px;font-size:10px;font-weight:550;padding:5px 7px;white-space:nowrap;max-width:100%;line-height:1.2}.tag.berry{background:#f5e4e9;color:#7c2335}.tag.sand{background:#f1e4cf;color:#79552d}.tag.green{background:#e7eadc;color:#4e6136}.tag.neutral{background:#ece9e4;color:#625c53}.line-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:63px;padding:11px 0;border-bottom:1px solid var(--line)}.line-row strong,.product-row strong{display:block;font-size:14px;line-height:1.3;font-weight:590}.line-row small,.product-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.3}.icon-tile{display:grid;place-items:center;background:#f1eae0;border-radius:7px;width:40px;height:40px;flex:none;color:var(--cocoa);font-size:14px}.menu-list{border-top:1px solid var(--line)}.search{display:flex;gap:8px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin-bottom:12px;color:var(--muted)}.search input{width:100%;background:none;border:0;outline:none;font-size:14px;color:var(--ink)}.chips{display:flex;gap:7px;overflow:auto;padding-bottom:4px;margin-bottom:17px;scrollbar-width:none}.chips button{white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--white);padding:8px 11px;font-size:12px;color:var(--muted)}.chips button.active{background:var(--cocoa);color:white;border-color:var(--cocoa)}.empty,.hint{font-size:13px;color:var(--muted);line-height:1.5;padding:13px 0}.empty{border:1px dashed var(--line);border-radius:8px;padding:20px;text-align:center}.detail{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:15px}.detail h2{margin:11px 0 6px}.detail p{font-size:13px;color:var(--muted);line-height:1.45;margin:8px 0}.price{font-size:25px;letter-spacing:-.5px;font-weight:550;color:var(--cocoa);margin:13px 0}.detail dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:15px;font-size:13px}.detail dt{color:var(--muted)}.detail dd{margin:0;text-align:right}.primary,.outline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;border-radius:7px;padding:11px 13px;font-weight:550;font-size:13px;margin-top:10px}.primary{background:var(--cocoa);color:#fffdfa}.outline{border:1px solid #b8a89a;color:var(--cocoa);background:transparent}.compact{width:auto;margin:0}.load{background:#eaeddf;border-color:#d9dfca}.load .big{margin:10px 0;color:#405231}.load .big span{font-size:13px;letter-spacing:0}.load p{font-size:12px;color:#52633a;margin-top:12px}.bar{height:6px;background:#ccd4bd;overflow:hidden;border-radius:9px}.bar i{display:block;height:100%;background:#74864b;border-radius:9px}.product-row{display:flex;align-items:center;text-align:left;width:100%;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;min-height:70px}.thumb{width:47px;height:47px;border-radius:6px;object-fit:cover;flex:none}.placeholder{display:grid;place-items:center;background:#eee6dc;color:#9b8777}.product-price{font-size:12px;font-weight:600;white-space:nowrap}.inline-edit{display:flex;gap:8px;align-items:center;margin:10px 0}.inline-edit input{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;background:white}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo,.photo-add{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--white);min-height:132px}.photo img{width:100%;height:130px;object-fit:cover;display:block}.photo-actions{display:flex;justify-content:space-between;padding:6px}.photo-actions button{font-size:12px;padding:5px;color:var(--cocoa)}.photo-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-style:dashed;color:var(--cocoa);font-size:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:17px}.calendar button{display:flex;flex-direction:column;align-items:center;padding:9px 3px;border-radius:6px;gap:6px;background:var(--white);border:1px solid var(--line);font-size:15px}.calendar button small{font-size:10px;color:var(--muted)}.calendar button i{width:5px;height:5px;border-radius:50%;background:#c3b5a3}.calendar button.delivery i{background:#74864b}.calendar button.selected{background:var(--cocoa);color:white;border-color:var(--cocoa)}.calendar button.selected small{color:#e6d7c8}.stock-row{padding:15px 0;border-bottom:1px solid var(--line)}.stock-row strong{font-size:14px}.stock-row .spread+.spread{margin-top:8px}.stepper{display:flex;gap:10px}.stepper button{border:1px solid var(--line);border-radius:5px;width:35px;height:35px;font-size:20px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#503326;color:white;padding:12px 16px;border-radius:9px;font-size:12px;z-index:2;display:flex;align-items:center;gap:8px;width:max-content;max-width:90vw;box-shadow:0 3px 15px #50332620}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 7px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fffdf8;z-index:1}nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;color:#82776b;padding:5px 1px}nav button.current{color:var(--cocoa);font-weight:650}nav button.current svg{stroke-width:2.1}@media(min-width:700px){body{padding:18px 0}.app{border:1px solid var(--line);border-radius:13px;overflow:hidden;min-height:calc(100vh - 36px)}nav{border-radius:0 0 12px 12px;bottom:18px}}@media(max-width:360px){main{padding:20px 14px}.tag{font-size:9px}.order-card{padding:12px}.product-price{font-size:11px}.product-row{gap:7px}}
 
 /* v0.2: one reading axis, action-first home */
 :root{--paper:#faf8f3;--white:#fffdfa;--ink:#29231f;--muted:#6f675e;--line:#e6ded4;--cocoa:#503326;font-size:15px}
@@ -43,6 +43,11 @@ nav button{font-size:12px;min-height:48px}nav{padding:8px 7px max(9px,env(safe-a
 .home-load .spread{gap:8px;align-items:baseline;flex-wrap:wrap}
 .home-load .load-value{font-size:14px;font-weight:600;color:var(--cocoa);white-space:nowrap;font-variant-numeric:tabular-nums}
 .home-load-bar{display:block;margin-top:10px;height:6px}
+
+/* v0.4: date-specific controls */
+.week-nav{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;gap:8px;color:var(--cocoa);font-size:14px;font-weight:550}.week-nav button{min-width:42px;min-height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px}.week-nav span{text-align:center}
+.limit-control{border-top:1px solid #dbd0c1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;font-size:14px;color:var(--cocoa)}.limit-control .stepper{align-items:center;gap:10px;flex-shrink:0}.limit-control .stepper button{width:40px;height:40px;border:1px solid #b9a99a;background:var(--white);font-size:23px}.limit-control .stepper strong{min-width:22px;text-align:center;font-variant-numeric:tabular-nums;font-size:17px}.limit-control .stepper button:disabled{opacity:.35}
+.calendar button.closed-day i,.dot-closed{background:#963d53}.calendar button.off i,.dot-off{background:#b9afa3}.calendar button.delivery i,.dot-open{background:#74864b}.calendar-legend{display:flex;flex-wrap:wrap;gap:8px 13px;color:var(--muted);font-size:11px;margin:-4px 0 19px}.calendar-legend span{display:inline-flex;align-items:center;gap:5px}.calendar-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}.calendar-detail h2{margin:0}.calendar-detail .section-head{margin-top:20px}.calendar-detail .calendar-note{font-size:13px;color:var(--muted)}
 </style></head><body><div id="root"></div><script>/*
  React v16.0.0
  react.production.min.js
@@ -275,6 +280,18 @@ return sg}"object"===typeof exports&&"undefined"!==typeof module?module.exports=
 const colors = { review: 'berry', payment: 'sand', confirmed: 'neutral', production: 'sand', ready: 'green', courier: 'neutral', done: 'neutral', cancelled: 'neutral' };
 const money = (n) => n.toLocaleString('ru-RU') + ' ₸';
 const today = '2026-12-29';
+const shiftDay=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+const weekday=d=>new Date(d+'T00:00:00Z').getUTCDay();
+const weekStart=d=>shiftDay(d,-((weekday(d)+6)%7));
+const weekDays=d=>Array.from({length:7},(_,i)=>shiftDay(weekStart(d),i));
+const deliveryDay=d=>[2,4,6].includes(weekday(d));
+const productionDay=d=>[1,3,5].includes(weekday(d));
+const committedStatuses=['confirmed','production','ready','courier','done'];
+const occupancy=(os,d)=>{const items=os.filter(o=>o.date===shiftDay(d,1));return {committed:items.filter(o=>committedStatuses.includes(o.status)).reduce((a,o)=>a+o.units,0),reserved:items.filter(o=>o.status==='payment').reduce((a,o)=>a+o.units,0)};};
+const loadFor=(os,d)=>{const x=occupancy(os,d);return x.committed+x.reserved;};
+const limitFor=(s,d)=>s.dayLimits[d]??s.capacity;
+const isOpen=(s,d)=>deliveryDay(d)&&!s.closed.includes(d);
+const nextProduction=(()=>{let d=today;while(!productionDay(d))d=shiftDay(d,1);return d;})();
 const dateLabel = (date) => new Date(date + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 const dateShort = (date) => new Date(date + 'T12:00:00').toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' });
 const orders = [
@@ -295,7 +312,7 @@ function Tag({ status }) { return React.createElement("span", { className: 'tag 
 class App extends React.Component {
     constructor() {
         super(...arguments);
-        this.state = { page: 'home', orders: orders.map(o => ({ ...o })), products: products.map(p => ({ ...p, photos: [] })), stocks: stocks.map(s => ({ ...s })), filter: 'all', search: '', group: 'all', selectedOrder: '', selectedProduct: '', toast: '', date: '2026-12-30', capacity: 10, closed: [], priceEdit: '', editPrice: '', stockEdit: -1, stockValue: '', photoTarget: -1 };
+        this.state = { page: 'home', orders: orders.map(o => ({ ...o })), products: products.map(p => ({ ...p, photos: [] })), stocks: stocks.map(s => ({ ...s })), filter: 'all', search: '', group: 'all', selectedOrder: '', selectedProduct: '', toast: '', date: '2026-12-30', capacity: 10, dayLimits: {}, closed: [], priceEdit: '', editPrice: '', stockEdit: -1, stockValue: '', photoTarget: -1 };
         this.notify = (toast) => { this.setState({ toast }); clearTimeout(this.timer); this.timer = setTimeout(() => this.setState({ toast: '' }), 2600); };
         this.go = (page) => { this.setState({ page, selectedOrder: '', selectedProduct: '', filter: 'all', search: '', group: 'all', priceEdit: '', stockEdit: -1 }); window.scrollTo(0, 0); };
         this.openOrder = (id) => { this.setState({ selectedOrder: id, page: 'orders' }); window.scrollTo(0, 0); };
@@ -336,11 +353,9 @@ class App extends React.Component {
         const review=os.filter(o=>o.status==='review'), payment=os.filter(o=>o.status==='payment');
         const due=os.filter(o=>o.date===today&&['confirmed','production','ready','courier'].includes(o.status)).sort((a,b)=>a.window.localeCompare(b.window));
         const stock=this.state.stocks.filter(s=>s.qty<s.min);
-        const productionDates=['2026-12-28','2026-12-30','2027-01-01'];
-        const productionDate=productionDates.find(d=>d>=today)||productionDates[productionDates.length-1];
-        const deliveryDate=new Date(Date.parse(productionDate+'T00:00:00Z')+86400000).toISOString().slice(0,10);
-        const used=os.filter(o=>o.date===deliveryDate&&['confirmed','production','ready','courier','done'].includes(o.status)).reduce((sum,o)=>sum+o.units,0);
-        const capacity=this.state.capacity;
+        const productionDate=nextProduction;
+        const used=loadFor(os,productionDate);
+        const capacity=limitFor(this.state,productionDate);
         const percent=Math.min(100,Math.round(used/capacity*100));
         const showOrders=filter=>{this.go('orders');this.setState({filter});};
         const plural=(n,one,few,many)=>n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?few:many;
@@ -355,7 +370,7 @@ class App extends React.Component {
             E('section',{className:'home-section preparation'},E('h2',null,'Подготовка'),E('button',{className:'home-link home-load',onClick:()=>{this.go('production');this.setState({date:productionDate})}},
                     E('span',{className:'grow'},
                         E('span',{className:'spread'},E('strong',null,'Загрузка производства'),E('span',{className:'load-value'},used+' / '+capacity+' ед.')),
-                        E('small',null,dateLabel(productionDate)),
+                        E('small',null,dateLabel(productionDate)+(occupancy(os,productionDate).reserved?' · '+occupancy(os,productionDate).reserved+' ед. в резерве':'')),
                         E('span',{className:'bar home-load-bar',role:'progressbar','aria-label':'Загрузка производства','aria-valuemin':0,'aria-valuemax':capacity,'aria-valuenow':Math.min(used,capacity)},E('i',{style:{width:percent+'%',background:used>=capacity?'#861d36':undefined}}))),
                     E(Icon,{name:'right',size:17})),link('Упаковка',stock.length?'Докупить: '+stock.length+' '+plural(stock.length,'позицию','позиции','позиций'):'Всего достаточно','stock')));
     }
@@ -410,40 +425,44 @@ class App extends React.Component {
                 React.createElement("span", { className: "grow" }, "Архив заказов"),
                 React.createElement(Icon, { name: "right", size: 16 })));
     }
-    production() { const s = this.state; const dates = ['2026-12-28', '2026-12-30', '2027-01-01']; let date = s.date; if (!dates.includes(date))
-        date = dates[1]; const nextDate = new Date(date + 'T12:00:00'); nextDate.setDate(nextDate.getDate() + 1); const due = nextDate.toISOString().slice(0, 10); const items = s.orders.filter(o => o.date === due && ['confirmed', 'production', 'ready', 'courier', 'done'].includes(o.status)); const used = items.reduce((v, o) => v + o.units, 0); return React.createElement("div", { className: "screen" },
-        this.heading('Кухня'),
-        React.createElement("div", { className: "chips date-chips" }, dates.map(d => React.createElement("button", { key: d, className: date === d ? 'active' : '', onClick: () => this.setState({ date: d }) }, dateShort(d)))),
-        React.createElement("div", { className: "load" },
-            React.createElement("div", { className: "spread" },
-                React.createElement("span", { className: "eyebrow" }, "Загрузка"),
-                React.createElement("span", { className: "small" },
-                    Math.max(0,s.capacity-used)+" ед. свободно")),
-            React.createElement("div", { className: "big" },
-                used,
-                React.createElement("span", null, " / "+s.capacity+" ед. занято")),
-            React.createElement("div", { className: "bar" },
-                React.createElement("i", { style: { width: Math.min(100, used / s.capacity * 100) + '%' } })),
-            React.createElement("p", null,
-                "Выдача ",
-                dateLabel(due))),
-        React.createElement("div", { className: "section-head" },
-            React.createElement("h2", null, "Что готовить")),
-        items.length ? items.map(o => React.createElement("button", { key: o.id, className: "line-row", onClick: () => this.openOrder(o.id) },
-            React.createElement("span", { className: "icon-tile" },
-                o.qty,
-                "×"),
-            React.createElement("span", { className: "grow" },
-                React.createElement("strong", null, o.product),
-                React.createElement("small", null,
-                    o.flavor,
-                    " · ",
-                    o.units,
-                    " ед.")),
-            React.createElement(Tag, { status: o.status }))) : React.createElement("div", { className: "empty" }, "Готовить пока нечего"),
-        React.createElement("button", { className: "outline", onClick: () => this.go('calendar') },
-            React.createElement(Icon, { name: "calendar" }),
-            " Календарь выдачи")); }
+    production() {
+        const E=React.createElement,s=this.state;
+        const date=productionDay(s.date)?s.date:weekDays(s.date).find(d=>productionDay(d)&&d>=s.date)||shiftDay(weekStart(s.date),7);
+        const dates=weekDays(date).filter(productionDay),due=shiftDay(date,1);
+        const items=s.orders.filter(o=>o.date===due&&committedStatuses.includes(o.status));
+        const {committed,reserved}=occupancy(s.orders,date),used=committed+reserved,cap=limitFor(s,date);
+        const adjust=delta=>{
+            const next=cap+delta;
+            if(date<today||next<Math.max(1,used)||next>30)return;
+            this.setState(st=>({dayLimits:{...st.dayLimits,[date]:next}}));
+            this.notify('Лимит на '+dateLabel(date)+' изменён');
+        };
+        return E('div',{className:'screen'},
+            this.heading('Кухня'),
+            this.weekNav(date,d=>this.setState({date:weekDays(d).filter(productionDay)[0]})),
+            E('div',{className:'chips date-chips'},dates.map(d=>E('button',{key:d,className:date===d?'active':'',onClick:()=>this.setState({date:d})},dateShort(d)))),
+            E('div',{className:'load'},
+                E('div',{className:'spread'},E('span',{className:'eyebrow'},'Загрузка'),E('span',{className:'small'},used>cap?'Перегруз: '+(used-cap)+' ед.':Math.max(0,cap-used)+' ед. свободно')),
+                E('div',{className:'big'},used,E('span',null,' / '+cap+' ед.')),
+                E('div',{className:'bar',role:'progressbar','aria-label':'Загрузка','aria-valuemin':0,'aria-valuemax':cap,'aria-valuenow':Math.min(used,cap)},E('i',{style:{width:Math.min(100,used/cap*100)+'%',background:used>=cap?'#861d36':undefined}})),
+                reserved>0&&E('p',null,'В резерве до оплаты: '+reserved+' ед.'),
+                E('p',null,'Выдача '+dateLabel(due)),
+                E('div',{className:'limit-control'},E('span',null,'Лимит на '+dateLabel(date)),E('div',{className:'stepper'},
+                    E('button',{'aria-label':'Уменьшить лимит',disabled:date<today||cap<=Math.max(1,used),onClick:()=>adjust(-1)},'−'),
+                    E('strong',null,cap),
+                    E('button',{'aria-label':'Увеличить лимит',disabled:date<today||cap>=30,onClick:()=>adjust(1)},'+'))),
+                date<today&&E('p',{className:'small'},'Прошедший день'),
+                cap<=used&&date>=today&&E('p',{className:'small'},'Нельзя уменьшить ниже занятых и зарезервированных единиц.')),
+            E('div',{className:'section-head'},E('h2',null,'Что готовить')),
+            items.length?items.map(o=>E('button',{key:o.id,className:'line-row',onClick:()=>this.openOrder(o.id)},E('span',{className:'icon-tile'},o.qty,'×'),E('span',{className:'grow'},E('strong',null,o.product),E('small',null,o.flavor+' · '+o.units+' ед.')),E(Tag,{status:o.status}))):E('div',{className:'empty'},'Готовить пока нечего'),
+            E('button',{className:'outline',onClick:()=>{this.go('calendar');this.setState({date:due})}},E(Icon,{name:'calendar'}),'Календарь выдачи'));
+    }
+    weekNav(date,onChange) {
+        const E=React.createElement,days=weekDays(date);
+        return E('div',{className:'week-nav'},E('button',{'aria-label':'Предыдущая неделя',onClick:()=>onChange(shiftDay(days[0],-7))},E(Icon,{name:'left',size:18})),
+            E('span',null,dateLabel(days[0])+' — '+dateLabel(days[6])),
+            E('button',{'aria-label':'Следующая неделя',onClick:()=>onChange(shiftDay(days[0],7))},E(Icon,{name:'right',size:18})));
+    }
     catalog() {
         const s = this.state;
         const p = s.products.find(p => p.sku === s.selectedProduct);
@@ -499,17 +518,32 @@ class App extends React.Component {
                 React.createElement("span", { className: "product-price" }, money(p.price)),
                 React.createElement(Icon, { name: "right", size: 14 }))));
     }
-    calendar() { const s = this.state, dates = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03']; return React.createElement("div", { className: "screen" },
-        this.heading('Календарь', '28 декабря — 3 января', 'more'),
-        React.createElement("div", { className: "calendar" }, dates.map((d, i) => React.createElement("button", { className: (s.date === d ? 'selected ' : '') + ([1, 3, 5].includes(i) ? 'delivery' : 'off'), onClick: () => this.setState({ date: d }), key: d },
-            React.createElement("small", null, ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'][i]),
-            React.createElement("b", null, Number(d.slice(-2))),
-            React.createElement("i", null)))),
-        React.createElement("div", { className: "detail" },
-            React.createElement("h2", null, dateLabel(s.date)),
-            React.createElement("p", null, [1, 3, 5].includes(dates.indexOf(s.date)) ? 'День выдачи · 12:00–19:00' : [0, 2, 4].includes(dates.indexOf(s.date)) ? 'День производства' : 'Выходной'),
-            s.orders.filter(o => o.date === s.date && !['done', 'cancelled'].includes(o.status)).map(this.orderCard)),
-        React.createElement("p", { className: "hint" }, "Показана одна демонстрационная неделя. Производство — Пн, Ср, Пт; выдача — Вт, Чт, Сб.")); }
+    calendar() {
+        const E=React.createElement,s=this.state,dates=weekDays(s.date),date=s.date;
+        const available=isOpen(s,date),isDelivery=deliveryDay(date);
+        const items=s.orders.filter(o=>o.date===date&&!['done','cancelled'].includes(o.status));
+        const blocking=items.filter(o=>['payment','confirmed','production','ready','courier'].includes(o.status));
+        const canToggle=isDelivery&&date>=today&&(!available||!blocking.length);
+        const toggle=()=>{
+            if(!canToggle)return;
+            this.setState(st=>({closed:available?[...new Set([...st.closed,date])]:st.closed.filter(d=>d!==date)}));
+            this.notify(dateLabel(date)+(available?' — приём закрыт':' — приём открыт'));
+        };
+        return E('div',{className:'screen'},
+            this.heading('Календарь',null,'more'),
+            this.weekNav(date,d=>this.setState({date:d})),
+            E('div',{className:'calendar'},dates.map((d,i)=>E('button',{className:(date===d?'selected ':'')+(isOpen(s,d)?'delivery':deliveryDay(d)?'closed-day':'off'),onClick:()=>this.setState({date:d}),key:d,'aria-label':dateLabel(d)+(deliveryDay(d)?isOpen(s,d)?', приём открыт':', приём закрыт':productionDay(d)?', производство':', выходной'),'aria-pressed':date===d},E('small',null,['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]),E('b',null,Number(d.slice(-2))),E('i',null)))),
+            E('div',{className:'calendar-legend'},E('span',null,E('i',{className:'dot-open'}),'Открыто'),E('span',null,E('i',{className:'dot-closed'}),'Закрыто'),E('span',null,E('i',{className:'dot-off'}),'Не день выдачи')),
+            E('div',{className:'detail calendar-detail'},
+                E('div',{className:'spread'},E('h2',null,dateLabel(date)),isDelivery&&E('span',{className:'tag '+(available?'green':'berry')},available?'Открыто':'Закрыто')),
+                E('p',null,isDelivery?'Выдача · 12:00–19:00':productionDay(date)?'День производства':'Выходной'),
+                isDelivery&&E('button',{className:available?'outline':'primary',disabled:!canToggle,onClick:toggle},available?'Закрыть приём заказов':'Открыть приём заказов'),
+                isDelivery&&available&&blocking.length>0&&date>=today&&E('p',{className:'calendar-note'},'Нельзя закрыть: есть заказы или резервы.'),
+                date<today&&E('p',{className:'calendar-note'},'Прошедшая дата'),
+                !isDelivery&&E('p',{className:'calendar-note'},'Выдача по вт, чт и сб. Другие даты — по согласованию.'),
+                E('div',{className:'section-head'},E('h2',null,'Заказы на выдачу'),E('span',{className:'muted small'},items.length)),
+                items.length?items.map(this.orderCard):E('p',{className:'quiet-empty'},'Заказов нет')));
+    }
     more() { const items = [['calendar','Календарь'],['catalog','Каталог'],['stock','Упаковка'],['finance','Финансы'],['clients','Клиенты'],['archive','Архив'],['settings','Настройки']]; return React.createElement("div", { className: "screen" },
         this.heading('Ещё'),
         React.createElement("div", { className: "menu-list" }, items.map(([page, name, desc]) => React.createElement("button", { className: "line-row", key: page, onClick: () => this.go(page) },
@@ -563,19 +597,19 @@ class App extends React.Component {
     settings() { return React.createElement("div", { className: "screen" },
         this.heading('Настройки', 'Демонстрационный режим', 'more'),
         React.createElement("div", { className: "detail" },
-            React.createElement("h2", null, "Лимит на день"),
+            React.createElement("h2", null, "Лимит по умолчанию"),
             React.createElement("div", { className: "spread" },
                 React.createElement("span", null,
                     this.state.capacity,
-                    " единиц"),
+                    " ед. по умолчанию"),
                 React.createElement("div", { className: "stepper" },
-                    React.createElement("button", { onClick: () => this.setState((s) => ({ capacity: Math.max(1, s.capacity - 1) })) }, "−"),
+                    React.createElement("button", { onClick: () => this.setState((s) => ({ capacity: Math.max(1, ...s.orders.filter(o=>o.date>=today&&deliveryDay(o.date)).map(o=>loadFor(s.orders,shiftDay(o.date,-1))), s.capacity - 1) })) }, "−"),
                     React.createElement("button", { onClick: () => this.setState((s) => ({ capacity: Math.min(30, s.capacity + 1) })) }, "+")))),
         React.createElement("div", { className: "detail" },
             React.createElement("h2", null, "Администраторы"),
             React.createElement("p", null, "Админ 1 и Админ 2 · равные права"),
             React.createElement("p", { className: "hint" }, "В рабочей версии доступ проверяется на сервере. Прототип не авторизован в Telegram.")),
-        React.createElement("button", { className: "outline", onClick: () => { this.setState({ orders: orders.map(o => ({ ...o })), products: products.map(p => ({ ...p, photos: [] })), stocks: stocks.map(s => ({ ...s })), capacity: 10 }); this.notify('Демо сброшено'); } }, "Сбросить демоданные")); }
+        React.createElement("button", { className: "outline", onClick: () => { this.setState({ orders: orders.map(o => ({ ...o })), products: products.map(p => ({ ...p, photos: [] })), stocks: stocks.map(s => ({ ...s })), capacity: 10, dayLimits: {}, closed: [], date: nextProduction }); this.notify('Демо сброшено'); } }, "Сбросить демоданные")); }
     render() { let p = this.state.page; const nav = [['home', 'Главная', 'home'], ['orders', 'Заказы', 'orders'], ['production', 'Кухня', 'production'], ['more', 'Ещё', 'more']]; let current = ['home', 'orders', 'production'].includes(p) ? p : 'more'; const methods = { home: () => this.home(), orders: () => this.ordersPage(), production: () => this.production(), more: () => this.more(), catalog: () => this.catalog(), calendar: () => this.calendar(), stock: () => this.stock(), finance: () => this.finance(), archive: () => this.archive(), clients: () => this.clients(), settings: () => this.settings() }; return React.createElement("div", { className: "app" },
         React.createElement("header", null,
             React.createElement("div", { className: "wordmark" },
