@@ -1,4 +1,36 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lulu Bakery — прототип пульта</title><style>:root{color-scheme:light;--paper:#faf8f3;--white:#fffdfa;--ink:#282420;--cocoa:#503326;--muted:#746e65;--line:#e7e0d7;--matcha:#52633a;--sand:#f0e6d7;--berry:#861d36;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#eae5dc;font-size:15px}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:2px solid #74864b;outline-offset:2px}button:disabled{opacity:.45;cursor:default}button{background:none;border:none}p,h1,h2{margin:0}h1{font-size:29px;font-weight:540;letter-spacing:-1.1px;line-height:1.15;color:var(--cocoa)}h2{font-size:17px;font-weight:620;letter-spacing:-.28px}small,.small{font-size:12px}.muted{color:var(--muted)}.nowrap{white-space:nowrap}.grow{flex:1;min-width:0;text-align:left}.app{max-width:560px;margin:auto;min-height:100dvh;background:var(--paper);position:relative;padding-bottom:85px}header{display:flex;align-items:center;justify-content:space-between;padding:21px 22px 17px;border-bottom:1px solid var(--line);background:var(--paper)}.wordmark{font-family:Georgia,serif;font-size:22px;font-weight:400;color:var(--cocoa);letter-spacing:2px;line-height:.95}.wordmark small{display:block;font-family:Arial,sans-serif;font-size:8px;letter-spacing:3.5px;text-align:center;margin-top:8px}.demo{font-size:9px;letter-spacing:1.6px;font-weight:600;color:#746e65;border:1px solid var(--line);border-radius:3px;padding:5px 7px}main{padding:23px 20px 22px}.heading{margin-bottom:22px}.heading p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:7px}.back{display:flex;align-items:center;gap:4px;color:var(--muted);padding:0 0 16px;font-size:13px}.summary,.load{padding:19px 18px;border-radius:11px;background:#f1e8dc;border:1px solid #e8dbca;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:550}.metric-row{display:grid;grid-template-columns:1fr 1fr;margin-top:13px}.metric-row button{text-align:left;padding:0 10px 0 0;display:flex;flex-direction:column;gap:5px}.metric-row button+button{border-left:1px solid #d9cbbd;padding-left:18px}.metric-row b,.big{font-size:35px;font-weight:500;letter-spacing:-1px;color:var(--cocoa);font-variant-numeric:tabular-nums}.metric-row span{font-size:13px;color:#5e4b40}.section-head,.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head{margin:24px 0 12px}.text-btn{font-size:12px;display:inline-flex;align-items:center;gap:3px;color:var(--cocoa);padding:6px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.order-card{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--white);text-align:left;display:block;margin-bottom:9px}.order-card strong{font-size:14px;font-weight:600}.order-title{align-items:flex-start;margin:11px 0 7px}.tag{display:inline-block;border-radius:4px;font-size:10px;font-weight:550;padding:5px 7px;white-space:nowrap;max-width:100%;line-height:1.2}.tag.berry{background:#f5e4e9;color:#7c2335}.tag.sand{background:#f1e4cf;color:#79552d}.tag.green{background:#e7eadc;color:#4e6136}.tag.neutral{background:#ece9e4;color:#625c53}.line-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:63px;padding:11px 0;border-bottom:1px solid var(--line)}.line-row strong,.product-row strong{display:block;font-size:14px;line-height:1.3;font-weight:590}.line-row small,.product-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.3}.icon-tile{display:grid;place-items:center;background:#f1eae0;border-radius:7px;width:40px;height:40px;flex:none;color:var(--cocoa);font-size:14px}.menu-list{border-top:1px solid var(--line)}.search{display:flex;gap:8px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin-bottom:12px;color:var(--muted)}.search input{width:100%;background:none;border:0;outline:none;font-size:14px;color:var(--ink)}.chips{display:flex;gap:7px;overflow:auto;padding-bottom:4px;margin-bottom:17px;scrollbar-width:none}.chips button{white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--white);padding:8px 11px;font-size:12px;color:var(--muted)}.chips button.active{background:var(--cocoa);color:white;border-color:var(--cocoa)}.empty,.hint{font-size:13px;color:var(--muted);line-height:1.5;padding:13px 0}.empty{border:1px dashed var(--line);border-radius:8px;padding:20px;text-align:center}.detail{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:15px}.detail h2{margin:11px 0 6px}.detail p{font-size:13px;color:var(--muted);line-height:1.45;margin:8px 0}.price{font-size:25px;letter-spacing:-.5px;font-weight:550;color:var(--cocoa);margin:13px 0}.detail dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:15px;font-size:13px}.detail dt{color:var(--muted)}.detail dd{margin:0;text-align:right}.primary,.outline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;border-radius:7px;padding:11px 13px;font-weight:550;font-size:13px;margin-top:10px}.primary{background:var(--cocoa);color:#fffdfa}.outline{border:1px solid #b8a89a;color:var(--cocoa);background:transparent}.compact{width:auto;margin:0}.load{background:#eaeddf;border-color:#d9dfca}.load .big{margin:10px 0;color:#405231}.load .big span{font-size:13px;letter-spacing:0}.load p{font-size:12px;color:#52633a;margin-top:12px}.bar{height:6px;background:#ccd4bd;overflow:hidden;border-radius:9px}.bar i{display:block;height:100%;background:#74864b;border-radius:9px}.product-row{display:flex;align-items:center;text-align:left;width:100%;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;min-height:70px}.thumb{width:47px;height:47px;border-radius:6px;object-fit:cover;flex:none}.placeholder{display:grid;place-items:center;background:#eee6dc;color:#9b8777}.product-price{font-size:12px;font-weight:600;white-space:nowrap}.inline-edit{display:flex;gap:8px;align-items:center;margin:10px 0}.inline-edit input{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;background:white}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo,.photo-add{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--white);min-height:132px}.photo img{width:100%;height:130px;object-fit:cover;display:block}.photo-actions{display:flex;justify-content:space-between;padding:6px}.photo-actions button{font-size:12px;padding:5px;color:var(--cocoa)}.photo-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-style:dashed;color:var(--cocoa);font-size:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:17px}.calendar button{display:flex;flex-direction:column;align-items:center;padding:9px 3px;border-radius:6px;gap:6px;background:var(--white);border:1px solid var(--line);font-size:15px}.calendar button small{font-size:10px;color:var(--muted)}.calendar button i{width:5px;height:5px;border-radius:50%;background:#c3b5a3}.calendar button.delivery i{background:#74864b}.calendar button.selected{background:var(--cocoa);color:white;border-color:var(--cocoa)}.calendar button.selected small{color:#e6d7c8}.stock-row{padding:15px 0;border-bottom:1px solid var(--line)}.stock-row strong{font-size:14px}.stock-row .spread+.spread{margin-top:8px}.stepper{display:flex;gap:10px}.stepper button{border:1px solid var(--line);border-radius:5px;width:35px;height:35px;font-size:20px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#503326;color:white;padding:12px 16px;border-radius:9px;font-size:12px;z-index:2;display:flex;align-items:center;gap:8px;width:max-content;max-width:90vw;box-shadow:0 3px 15px #50332620}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 7px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fffdf8;z-index:1}nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;color:#82776b;padding:5px 1px}nav button.current{color:var(--cocoa);font-weight:650}nav button.current svg{stroke-width:2.1}@media(min-width:700px){body{padding:18px 0}.app{border:1px solid var(--line);border-radius:13px;overflow:hidden;min-height:calc(100vh - 36px)}nav{border-radius:0 0 12px 12px;bottom:18px}}@media(max-width:360px){main{padding:20px 14px}.tag{font-size:9px}.order-card{padding:12px}.product-price{font-size:11px}.product-row{gap:7px}}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lulu Bakery — прототип v0.2</title><style>:root{color-scheme:light;--paper:#faf8f3;--white:#fffdfa;--ink:#282420;--cocoa:#503326;--muted:#746e65;--line:#e7e0d7;--matcha:#52633a;--sand:#f0e6d7;--berry:#861d36;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#eae5dc;font-size:15px}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:2px solid #74864b;outline-offset:2px}button:disabled{opacity:.45;cursor:default}button{background:none;border:none}p,h1,h2{margin:0}h1{font-size:29px;font-weight:540;letter-spacing:-1.1px;line-height:1.15;color:var(--cocoa)}h2{font-size:17px;font-weight:620;letter-spacing:-.28px}small,.small{font-size:12px}.muted{color:var(--muted)}.nowrap{white-space:nowrap}.grow{flex:1;min-width:0;text-align:left}.app{max-width:560px;margin:auto;min-height:100dvh;background:var(--paper);position:relative;padding-bottom:85px}header{display:flex;align-items:center;justify-content:space-between;padding:21px 22px 17px;border-bottom:1px solid var(--line);background:var(--paper)}.wordmark{font-family:Georgia,serif;font-size:22px;font-weight:400;color:var(--cocoa);letter-spacing:2px;line-height:.95}.wordmark small{display:block;font-family:Arial,sans-serif;font-size:8px;letter-spacing:3.5px;text-align:center;margin-top:8px}.demo{font-size:9px;letter-spacing:1.6px;font-weight:600;color:#746e65;border:1px solid var(--line);border-radius:3px;padding:5px 7px}main{padding:23px 20px 22px}.heading{margin-bottom:22px}.heading p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:7px}.back{display:flex;align-items:center;gap:4px;color:var(--muted);padding:0 0 16px;font-size:13px}.summary,.load{padding:19px 18px;border-radius:11px;background:#f1e8dc;border:1px solid #e8dbca;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:550}.metric-row{display:grid;grid-template-columns:1fr 1fr;margin-top:13px}.metric-row button{text-align:left;padding:0 10px 0 0;display:flex;flex-direction:column;gap:5px}.metric-row button+button{border-left:1px solid #d9cbbd;padding-left:18px}.metric-row b,.big{font-size:35px;font-weight:500;letter-spacing:-1px;color:var(--cocoa);font-variant-numeric:tabular-nums}.metric-row span{font-size:13px;color:#5e4b40}.section-head,.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head{margin:24px 0 12px}.text-btn{font-size:12px;display:inline-flex;align-items:center;gap:3px;color:var(--cocoa);padding:6px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.order-card{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--white);text-align:left;display:block;margin-bottom:9px}.order-card strong{font-size:14px;font-weight:600}.order-title{align-items:flex-start;margin:11px 0 7px}.tag{display:inline-block;border-radius:4px;font-size:10px;font-weight:550;padding:5px 7px;white-space:nowrap;max-width:100%;line-height:1.2}.tag.berry{background:#f5e4e9;color:#7c2335}.tag.sand{background:#f1e4cf;color:#79552d}.tag.green{background:#e7eadc;color:#4e6136}.tag.neutral{background:#ece9e4;color:#625c53}.line-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:63px;padding:11px 0;border-bottom:1px solid var(--line)}.line-row strong,.product-row strong{display:block;font-size:14px;line-height:1.3;font-weight:590}.line-row small,.product-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.3}.icon-tile{display:grid;place-items:center;background:#f1eae0;border-radius:7px;width:40px;height:40px;flex:none;color:var(--cocoa);font-size:14px}.menu-list{border-top:1px solid var(--line)}.search{display:flex;gap:8px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin-bottom:12px;color:var(--muted)}.search input{width:100%;background:none;border:0;outline:none;font-size:14px;color:var(--ink)}.chips{display:flex;gap:7px;overflow:auto;padding-bottom:4px;margin-bottom:17px;scrollbar-width:none}.chips button{white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--white);padding:8px 11px;font-size:12px;color:var(--muted)}.chips button.active{background:var(--cocoa);color:white;border-color:var(--cocoa)}.empty,.hint{font-size:13px;color:var(--muted);line-height:1.5;padding:13px 0}.empty{border:1px dashed var(--line);border-radius:8px;padding:20px;text-align:center}.detail{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:15px}.detail h2{margin:11px 0 6px}.detail p{font-size:13px;color:var(--muted);line-height:1.45;margin:8px 0}.price{font-size:25px;letter-spacing:-.5px;font-weight:550;color:var(--cocoa);margin:13px 0}.detail dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:15px;font-size:13px}.detail dt{color:var(--muted)}.detail dd{margin:0;text-align:right}.primary,.outline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;border-radius:7px;padding:11px 13px;font-weight:550;font-size:13px;margin-top:10px}.primary{background:var(--cocoa);color:#fffdfa}.outline{border:1px solid #b8a89a;color:var(--cocoa);background:transparent}.compact{width:auto;margin:0}.load{background:#eaeddf;border-color:#d9dfca}.load .big{margin:10px 0;color:#405231}.load .big span{font-size:13px;letter-spacing:0}.load p{font-size:12px;color:#52633a;margin-top:12px}.bar{height:6px;background:#ccd4bd;overflow:hidden;border-radius:9px}.bar i{display:block;height:100%;background:#74864b;border-radius:9px}.product-row{display:flex;align-items:center;text-align:left;width:100%;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;min-height:70px}.thumb{width:47px;height:47px;border-radius:6px;object-fit:cover;flex:none}.placeholder{display:grid;place-items:center;background:#eee6dc;color:#9b8777}.product-price{font-size:12px;font-weight:600;white-space:nowrap}.inline-edit{display:flex;gap:8px;align-items:center;margin:10px 0}.inline-edit input{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;background:white}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo,.photo-add{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--white);min-height:132px}.photo img{width:100%;height:130px;object-fit:cover;display:block}.photo-actions{display:flex;justify-content:space-between;padding:6px}.photo-actions button{font-size:12px;padding:5px;color:var(--cocoa)}.photo-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-style:dashed;color:var(--cocoa);font-size:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:17px}.calendar button{display:flex;flex-direction:column;align-items:center;padding:9px 3px;border-radius:6px;gap:6px;background:var(--white);border:1px solid var(--line);font-size:15px}.calendar button small{font-size:10px;color:var(--muted)}.calendar button i{width:5px;height:5px;border-radius:50%;background:#c3b5a3}.calendar button.delivery i{background:#74864b}.calendar button.selected{background:var(--cocoa);color:white;border-color:var(--cocoa)}.calendar button.selected small{color:#e6d7c8}.stock-row{padding:15px 0;border-bottom:1px solid var(--line)}.stock-row strong{font-size:14px}.stock-row .spread+.spread{margin-top:8px}.stepper{display:flex;gap:10px}.stepper button{border:1px solid var(--line);border-radius:5px;width:35px;height:35px;font-size:20px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#503326;color:white;padding:12px 16px;border-radius:9px;font-size:12px;z-index:2;display:flex;align-items:center;gap:8px;width:max-content;max-width:90vw;box-shadow:0 3px 15px #50332620}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 7px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fffdf8;z-index:1}nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;color:#82776b;padding:5px 1px}nav button.current{color:var(--cocoa);font-weight:650}nav button.current svg{stroke-width:2.1}@media(min-width:700px){body{padding:18px 0}.app{border:1px solid var(--line);border-radius:13px;overflow:hidden;min-height:calc(100vh - 36px)}nav{border-radius:0 0 12px 12px;bottom:18px}}@media(max-width:360px){main{padding:20px 14px}.tag{font-size:9px}.order-card{padding:12px}.product-price{font-size:11px}.product-row{gap:7px}}
+
+/* v0.2: one reading axis, action-first home */
+:root{--paper:#faf8f3;--white:#fffdfa;--ink:#29231f;--muted:#6f675e;--line:#e6ded4;--cocoa:#503326;font-size:15px}
+header{padding:18px 20px 15px}.wordmark{font-size:21px}main{padding:24px 20px 26px}
+h1{font-size:28px;line-height:1.16;font-weight:600;letter-spacing:-.8px}h2{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.3px}
+.heading{margin-bottom:24px}.heading p{font-size:14px;margin-top:5px}.eyebrow{text-transform:none;letter-spacing:0;font-size:12px}
+.home-screen .heading{margin-bottom:22px}.home-screen .heading h1{font-size:30px}
+.task-summary{padding:16px 16px 6px;background:#efe7da;border:0;border-radius:10px;margin-bottom:30px}
+.task-summary h2{color:var(--cocoa);font-size:16px;font-weight:600;margin-bottom:5px}
+.task-row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 17px;align-items:center;gap:11px;text-align:left;min-height:49px;padding:10px 0;color:var(--cocoa)}
+.task-row+.task-row{border-top:1px solid #dcd0c2}.task-label{font-size:15px;font-weight:500}.task-count{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}.task-count.urgent{color:#803449}.task-row svg{color:#867465}
+.home-section{margin-top:28px}.home-section .section-head{margin:0 0 12px}.section-count{font-size:13px;color:var(--muted);white-space:nowrap}
+.handover-list{border-top:1px solid var(--line)}.handover-row{width:100%;display:grid;grid-template-columns:minmax(49px,auto) minmax(0,1fr) 17px;align-items:start;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
+.handover-time{font-size:14px;font-weight:600;color:var(--cocoa);font-variant-numeric:tabular-nums;padding-top:2px;max-width:104px;overflow-wrap:anywhere}
+.handover-body{display:grid;gap:5px;min-width:0}.handover-body strong{font-size:15px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}.handover-body small{font-size:13px;color:var(--muted);line-height:1.4}.handover-status{font-size:12px;color:var(--muted)}.handover-status.ready{color:#52633a;font-weight:600}.handover-row svg,.home-link svg{color:#86796d;margin-top:3px}
+.quiet-empty{font-size:14px;color:var(--muted);padding:12px 0;border-top:1px solid var(--line)}
+.preparation h2{margin-bottom:4px}.home-link{width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:61px;border-bottom:1px solid var(--line);padding:12px 0}.home-link strong{font-size:15px;display:block;font-weight:550}.home-link small{font-size:13px;display:block;margin-top:4px;color:var(--muted)}
+.cards{border-top:1px solid var(--line)}.order-card{padding:16px 0;margin:0;border:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line)}
+.order-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}.order-card .order-name{font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.order-amount{font-size:14px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--cocoa)}
+.order-sub,.order-schedule{font-size:13px;color:var(--muted);line-height:1.4;margin-top:5px}.order-footer{margin-top:10px}.order-number{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.tag{font-size:12px;font-weight:500;padding:3px 0;border-radius:0;white-space:normal;max-width:100%}.tag.berry,.tag.green,.tag.sand,.tag.neutral{background:transparent}.tag.berry{color:#803449}.tag.green{color:#52633a}.tag.neutral,.tag.sand{color:var(--muted)}
+.line-row{gap:12px;min-height:62px;padding:13px 0}.line-row strong,.product-row strong{font-size:15px;font-weight:550;line-height:1.35}.line-row small,.product-row small{font-size:13px;line-height:1.4}.icon-tile{width:36px;height:36px;background:transparent;border-radius:0}
+.menu-list .line-row .icon-tile{width:28px}.menu-list .line-row{min-height:52px}.text-btn{font-size:13px;min-height:40px;text-decoration:none}
+.detail{border-radius:8px;padding:18px 15px;background:var(--white)}.detail p{font-size:14px}.detail dl{font-size:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.detail dd{overflow-wrap:anywhere}
+.primary,.outline{font-size:15px;min-height:48px;border-radius:7px}.primary.compact{font-size:14px;min-height:44px}
+.chips button{font-size:13px;min-height:42px;border-radius:5px;padding:8px 12px}.search input{font-size:16px}.search{min-height:46px}.inline-edit input{font-size:16px}
+.load{background:#f0e9de;border:0;padding:17px;margin-bottom:25px}.load .big{color:var(--cocoa);font-size:30px}.load .big span{font-size:15px}.load p{font-size:13px;color:var(--muted)}.load .small{color:var(--muted)}.bar{background:#dfd6c7}.bar i{background:#74864b}
+.product-row{min-height:76px;gap:11px}.product-price{font-size:14px;font-variant-numeric:tabular-nums}.thumb{width:42px;height:42px}
+.stock-needed{font-size:13px;color:#803449;font-weight:600}.stock-enough{font-size:13px;color:var(--muted)}.stock-row strong{font-size:15px}
+.empty{border:0;border-radius:0;padding:20px 0;text-align:left;font-size:14px}.hint{font-size:13px;line-height:1.5}
+nav button{font-size:12px;min-height:48px}nav{padding:8px 7px max(9px,env(safe-area-inset-bottom))}.app{padding-bottom:82px}.demo{font-size:10px;letter-spacing:1px}
+@media(max-width:360px){main{padding:20px 15px}.handover-row{gap:8px}.handover-time{font-size:13px;max-width:80px}.order-main{gap:8px}.order-amount,.product-price{font-size:13px}.product-row{gap:7px}.thumb{width:35px;height:35px}.product-row strong{font-size:14px}.tag{font-size:12px}.order-card{padding:14px 0}nav button{font-size:11px}}
 </style></head><body><div id="root"></div><script>/*
  React v16.0.0
  react.production.min.js
@@ -227,8 +259,8 @@ c);return mg(a,b,c,e,d)},hydrateTextInstance:function(a,b,c){Mb(c,a);return ng(a
 b,c,d){null!=a&&fa.has(a)?void 0:m("38");return Bb(a,b,c,!1,d)},unmountComponentAtNode:function(a){xc(a)?void 0:m("40");return a._reactRootContainer?(B.unbatchedUpdates(function(){Bb(null,null,a,!1,function(){a._reactRootContainer=null})}),!0):!1},findDOMNode:ab,unstable_createPortal:se,unstable_batchedUpdates:Ab.batchedUpdates,unstable_deferredUpdates:B.deferredUpdates,flushSync:B.flushSync,__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED:{EventPluginHub:X,EventPluginRegistry:na,EventPropagators:la,
 ReactControlledComponent:yb,ReactDOMComponentTree:N,ReactDOMEventListener:G}};(function(a){if("undefined"===typeof __REACT_DEVTOOLS_GLOBAL_HOOK__)return!1;var b=__REACT_DEVTOOLS_GLOBAL_HOOK__;if(!b.supportsFiber)return!0;try{var c=b.inject(a);Vb=Pd(function(a){return b.onCommitFiberRoot(c,a)});Wb=Pd(function(a){return b.onCommitFiberUnmount(c,a)})}catch(d){}return!0})({findFiberByHostInstance:N.getClosestInstanceFromNode,findHostInstanceByFiber:B.findHostInstance,bundleType:0,version:"16.0.1",rendererPackageName:"react-dom"});
 return sg}"object"===typeof exports&&"undefined"!==typeof module?module.exports=Nb(require("react")):"function"===typeof define&&define.amd?define(["react"],Nb):this.ReactDOM=Nb(this.React);
-</script><script>const labels = { review: 'На согласовании', payment: 'Ожидает оплаты', confirmed: 'Подтверждён', production: 'В работе', ready: 'Готов к выдаче', courier: 'Передан курьеру', done: 'Завершён', cancelled: 'Отменён' };
-const colors = { review: 'berry', payment: 'sand', confirmed: 'green', production: 'sand', ready: 'green', courier: 'neutral', done: 'neutral', cancelled: 'neutral' };
+</script><script>const labels = { review: 'Новый', payment: 'Ждём оплату', confirmed: 'К приготовлению', production: 'Готовится', ready: 'Готов', courier: 'У курьера', done: 'Завершён', cancelled: 'Отменён' };
+const colors = { review: 'berry', payment: 'neutral', confirmed: 'neutral', production: 'neutral', ready: 'green', courier: 'neutral', done: 'neutral', cancelled: 'neutral' };
 const money = (n) => n.toLocaleString('ru-RU') + ' ₸';
 const today = '2026-12-29';
 const dateLabel = (date) => new Date(date + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
@@ -274,70 +306,41 @@ class App extends React.Component {
         this.heading = (name, sub, back) => React.createElement("div", { className: "heading" },
             back && React.createElement("button", { className: "back", onClick: () => this.go(back) },
                 React.createElement(Icon, { name: "left", size: 16 }),
-                " \u041D\u0430\u0437\u0430\u0434"),
+                " Назад"),
             React.createElement("h1", null, name),
             sub && React.createElement("p", null, sub));
-        this.orderCard = (o) => React.createElement("button", { className: "order-card", key: o.id, onClick: () => this.openOrder(o.id) },
-            React.createElement("div", { className: "spread" },
-                React.createElement("span", { className: "eyebrow" },
-                    "\u2116 ",
-                    o.id,
-                    " \u00B7 ",
-                    dateLabel(o.date)),
-                React.createElement(Tag, { status: o.status })),
-            React.createElement("div", { className: "spread order-title" },
-                React.createElement("strong", null, o.product),
-                React.createElement("strong", { className: "nowrap" }, money(o.total))),
-            React.createElement("div", { className: "spread muted small" },
-                React.createElement("span", null,
-                    o.qty,
-                    " \u0448\u0442. \u00B7 ",
-                    o.flavor),
-                React.createElement("span", null, o.method)));
+        this.orderCard = (o) => {
+            const E=React.createElement;
+            const sub=[o.qty+' шт.',o.flavor&&!((o.product.startsWith('Classic Misu')&&o.flavor.toLowerCase()==='классический')||(o.product.startsWith('Matcha Misu')&&o.flavor.toLowerCase()==='матча'))?o.flavor:null].filter(Boolean).join(' · ');
+            return E('button',{className:'order-card',key:o.id,onClick:()=>this.openOrder(o.id)},
+                E('div',{className:'order-main'},E('strong',{className:'order-name'},o.product),E('span',{className:'order-amount'},money(o.total))),
+                E('div',{className:'order-sub'},sub),
+                E('div',{className:'order-schedule'},dateLabel(o.date)+', '+o.window+' · '+o.method),
+                E('div',{className:'spread order-footer'},E(Tag,{status:o.status}),E('span',{className:'order-number'},'№ '+o.id,E(Icon,{name:'right',size:15}))));
+        };
     }
-    home() { const os = this.state.orders; let review = os.filter(o => o.status === 'review'), payment = os.filter(o => o.status === 'payment'), ready = os.filter(o => o.status === 'ready' && o.date === today), work = os.filter(o => ['confirmed', 'production'].includes(o.status)); return React.createElement("div", { className: "screen" },
-        this.heading('Добрый день', 'Вторник, 29 декабря'),
-        React.createElement("div", { className: "summary" },
-            React.createElement("span", { className: "eyebrow" }, "\u0422\u0440\u0435\u0431\u0443\u044E\u0442 \u0432\u043D\u0438\u043C\u0430\u043D\u0438\u044F"),
-            React.createElement("div", { className: "metric-row" },
-                React.createElement("button", { onClick: () => { this.go('orders'); this.setState({ filter: 'review' }); } },
-                    React.createElement("b", null, review.length),
-                    React.createElement("span", null, "\u041D\u0430 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u0438")),
-                React.createElement("button", { onClick: () => { this.go('orders'); this.setState({ filter: 'payment' }); } },
-                    React.createElement("b", null, payment.length),
-                    React.createElement("span", null, "\u041E\u0436\u0438\u0434\u0430\u044E\u0442 \u043E\u043F\u043B\u0430\u0442\u044B")))),
-        React.createElement("div", { className: "section-head" },
-            React.createElement("h2", null, "\u0421\u0435\u0433\u043E\u0434\u043D\u044F \u043A \u0432\u044B\u0434\u0430\u0447\u0435"),
-            React.createElement("button", { className: "text-btn", onClick: () => { this.go('orders'); this.setState({ filter: 'ready' }); } },
-                "\u0412\u0441\u0435 ",
-                React.createElement(Icon, { name: "right", size: 14 }))),
-        ready.length ? ready.map(this.orderCard) : React.createElement("div", { className: "empty" }, "\u041D\u0435\u0442 \u0437\u0430\u043A\u0430\u0437\u043E\u0432 \u043A \u0432\u044B\u0434\u0430\u0447\u0435"),
-        React.createElement("div", { className: "section-head" },
-            React.createElement("h2", null, "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F")),
-        review.slice(0, 1).map(this.orderCard),
-        React.createElement("button", { className: "line-row", onClick: () => this.go('production') },
-            React.createElement("span", { className: "icon-tile" },
-                React.createElement(Icon, { name: "production" })),
-            React.createElement("span", { className: "grow" },
-                React.createElement("strong", null, "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u043E"),
-                React.createElement("small", null,
-                    work.length,
-                    " \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0445 / \u0432 \u0440\u0430\u0431\u043E\u0442\u0435")),
-            React.createElement(Icon, { name: "right", size: 16 })),
-        React.createElement("button", { className: "line-row", onClick: () => this.go('stock') },
-            React.createElement("span", { className: "icon-tile" },
-                React.createElement(Icon, { name: "stock" })),
-            React.createElement("span", { className: "grow" },
-                React.createElement("strong", null, "\u041A \u0437\u0430\u043A\u0443\u043F\u043A\u0435"),
-                React.createElement("small", null,
-                    this.state.stocks.filter(s => s.qty < s.min).length,
-                    " \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \u043D\u0438\u0436\u0435 \u043C\u0438\u043D\u0438\u043C\u0443\u043C\u0430")),
-            React.createElement(Icon, { name: "right", size: 16 }))); }
+    home() {
+        const E=React.createElement,os=this.state.orders;
+        const review=os.filter(o=>o.status==='review'), payment=os.filter(o=>o.status==='payment');
+        const due=os.filter(o=>o.date===today&&['confirmed','production','ready','courier'].includes(o.status)).sort((a,b)=>a.window.localeCompare(b.window));
+        const work=os.filter(o=>['confirmed','production'].includes(o.status)),stock=this.state.stocks.filter(s=>s.qty<s.min);
+        const showOrders=filter=>{this.go('orders');this.setState({filter});};
+        const plural=(n,one,few,many)=>n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?few:many;
+        const task=(label,count,filter,urgent)=>E('button',{className:'task-row',onClick:()=>showOrders(filter)},E('span',{className:'task-label'},label),E('span',{className:'task-count'+(urgent&&count?' urgent':'')},count),E(Icon,{name:'right',size:17}));
+        const link=(title,sub,page)=>E('button',{className:'home-link',onClick:()=>this.go(page)},E('span',{className:'grow'},E('strong',null,title),E('small',null,sub)),E(Icon,{name:'right',size:17}));
+        return E('div',{className:'screen home-screen'},
+            this.heading('Сегодня','Вторник, 29 декабря'),
+            E('section',{className:'summary task-summary','aria-label':'Заказы'},E('h2',null,'Заказы'),task('Нужно подтвердить',review.length,'review',true),task('Ждём оплату',payment.length,'payment',false)),
+            E('section',{className:'home-section'},
+                E('div',{className:'section-head'},E('h2',null,'Выдача сегодня'),E('span',{className:'section-count'},due.length+' '+plural(due.length,'заказ','заказа','заказов'))),
+                due.length?E('div',{className:'handover-list'},due.map(o=>E('button',{className:'handover-row',key:o.id,onClick:()=>this.openOrder(o.id)},E('span',{className:'handover-time'},o.window),E('span',{className:'handover-body'},E('strong',null,o.product),E('small',null,o.qty+' шт. · '+o.method),E('span',{className:'handover-status '+(o.status==='ready'?'ready':'')},labels[o.status])),E(Icon,{name:'right',size:17})))):E('p',{className:'quiet-empty'},'На сегодня выдачи нет.')),
+            E('section',{className:'home-section preparation'},E('h2',null,'Подготовка'),link('Что готовить',work.length+' '+plural(work.length,'заказ','заказа','заказов'),'production'),link('Упаковка',stock.length?'Докупить: '+stock.length+' '+plural(stock.length,'позицию','позиции','позиций'):'Всего достаточно','stock')));
+    }
     ordersPage() {
         const s = this.state;
         const o = s.orders.find(o => o.id === s.selectedOrder);
         if (o) {
-            let next = { review: ['payment', 'Подтвердить и запросить оплату'], payment: ['confirmed', 'Подтвердить оплату'], confirmed: ['production', 'Взять в работу'], production: ['ready', 'Заказ готов'], ready: [o.method === 'Самовывоз' ? 'done' : 'courier', o.method === 'Самовывоз' ? 'Заказ выдан' : 'Передан курьеру'], courier: ['done', 'Заказ доставлен'] };
+            let next = { review: ['payment', 'Подтвердить заказ'], payment: ['confirmed', 'Оплата получена'], confirmed: ['production', 'Начать готовить'], production: ['ready', 'Заказ готов'], ready: [o.method === 'Самовывоз' ? 'done' : 'courier', o.method === 'Самовывоз' ? 'Заказ выдан' : 'Передан курьеру'], courier: ['done', 'Заказ доставлен'] };
             const action = next[o.status];
             return React.createElement("div", { className: "screen" },
                 this.heading('Заказ № ' + o.id, undefined, 'orders'),
@@ -348,79 +351,76 @@ class App extends React.Component {
                     React.createElement("h2", null, o.product),
                     React.createElement("p", null,
                         o.flavor,
-                        " \u00B7 ",
+                        " · ",
                         o.qty,
-                        " \u0448\u0442."),
+                        " шт."),
                     React.createElement("div", { className: "price" }, money(o.total)),
                     React.createElement("dl", null,
-                        React.createElement("dt", null, "\u0414\u0430\u0442\u0430 \u0432\u044B\u0434\u0430\u0447\u0438"),
+                        React.createElement("dt", null, "Дата выдачи"),
                         React.createElement("dd", null, dateLabel(o.date)),
-                        React.createElement("dt", null, "\u0421\u043F\u043E\u0441\u043E\u0431"),
+                        React.createElement("dt", null, "Способ"),
                         React.createElement("dd", null, o.method),
-                        React.createElement("dt", null, "\u0412\u0440\u0435\u043C\u044F"),
+                        React.createElement("dt", null, "Время"),
                         React.createElement("dd", null, o.window),
-                        React.createElement("dt", null, "\u041E\u043F\u043B\u0430\u0442\u0430"),
+                        React.createElement("dt", null, "Оплата"),
                         React.createElement("dd", null, o.paid ? 'Подтверждена' : 'Не подтверждена'),
-                        React.createElement("dt", null, "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430"),
+                        React.createElement("dt", null, "Загрузка"),
                         React.createElement("dd", null,
                             o.units,
-                            " \u0435\u0434."))),
+                            " ед."))),
                 action && React.createElement("button", { className: "primary", onClick: () => this.updateOrder(o.id, action[0]) }, action[1]),
-                ['review', 'payment'].includes(o.status) && React.createElement("button", { className: "outline", onClick: () => this.updateOrder(o.id, 'cancelled') }, "\u041E\u0442\u043A\u043B\u043E\u043D\u0438\u0442\u044C / \u043E\u0442\u043C\u0435\u043D\u0438\u0442\u044C"),
-                ['done', 'cancelled'].includes(o.status) && React.createElement("p", { className: "muted small" }, "\u0417\u0430\u043A\u0430\u0437 \u043D\u0430\u0445\u043E\u0434\u0438\u0442\u0441\u044F \u0432 \u0430\u0440\u0445\u0438\u0432\u0435."),
-                React.createElement("p", { className: "hint" }, "\u0412 \u043F\u0440\u043E\u0442\u043E\u0442\u0438\u043F\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043D\u0435 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u043A\u043B\u0438\u0435\u043D\u0442\u0443 \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u0437\u0430\u043A\u0430\u0437\u044B."));
+                ['review', 'payment'].includes(o.status) && React.createElement("button", { className: "outline", onClick: () => this.updateOrder(o.id, 'cancelled') }, o.status==='review'?'Отклонить заказ':'Отменить заказ'),
+                ['done', 'cancelled'].includes(o.status) && React.createElement("p", { className: "muted small" }, "Заказ находится в архиве."),
+                React.createElement("p", { className: "hint" }, "В прототипе действие не отправляет сообщение клиенту и не меняет реальные заказы."));
         }
-        const filters = [['all', 'Активные'], ['review', 'На согласовании'], ['payment', 'Оплата'], ['production', 'В работе'], ['ready', 'К выдаче']];
+        const filters = [['all', 'Активные'], ['review', 'Новые'], ['payment', 'Ждём оплату'], ['production', 'Кухня'], ['ready', 'Готовые'], ['courier', 'У курьера']];
         const items = s.orders.filter(o => !['done', 'cancelled'].includes(o.status) && (s.filter === 'all' || o.status === s.filter || (s.filter === 'production' && o.status === 'confirmed')) && (`${o.id} ${o.product} ${o.customer}`.toLowerCase().includes(s.search.toLowerCase())));
         return React.createElement("div", { className: "screen" },
-            this.heading('Заказы', 'Единый список вместо сообщений'),
+            this.heading('Заказы'),
             React.createElement("div", { className: "search" },
                 React.createElement(Icon, { name: "search", size: 18 }),
-                React.createElement("input", { placeholder: "\u041D\u043E\u043C\u0435\u0440, \u0434\u0435\u0441\u0435\u0440\u0442, \u043A\u043B\u0438\u0435\u043D\u0442", value: s.search, onChange: (e) => this.setState({ search: e.target.value }) })),
+                React.createElement("input", { placeholder: "Номер, десерт, клиент", value: s.search, onChange: (e) => this.setState({ search: e.target.value }) })),
             React.createElement("div", { className: "chips" }, filters.map(([v, l]) => React.createElement("button", { key: v, className: s.filter === v ? 'active' : '', onClick: () => this.setState({ filter: v }) }, l))),
-            React.createElement("div", { className: "cards" }, items.length ? items.map(this.orderCard) : React.createElement("div", { className: "empty" }, "\u041D\u0435\u0442 \u0437\u0430\u043A\u0430\u0437\u043E\u0432 \u043F\u043E \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u043C\u0443 \u0444\u0438\u043B\u044C\u0442\u0440\u0443")),
+            React.createElement("div", { className: "cards" }, items.length ? items.map(this.orderCard) : React.createElement("div", { className: "empty" }, "Заказов нет")),
             React.createElement("button", { className: "line-row", onClick: () => this.go('archive') },
                 React.createElement(Icon, { name: "archive" }),
-                React.createElement("span", { className: "grow" }, "\u0410\u0440\u0445\u0438\u0432 \u0437\u0430\u043A\u0430\u0437\u043E\u0432"),
+                React.createElement("span", { className: "grow" }, "Архив заказов"),
                 React.createElement(Icon, { name: "right", size: 16 })));
     }
     production() { const s = this.state; const dates = ['2026-12-28', '2026-12-30', '2027-01-01']; let date = s.date; if (!dates.includes(date))
         date = dates[1]; const nextDate = new Date(date + 'T12:00:00'); nextDate.setDate(nextDate.getDate() + 1); const due = nextDate.toISOString().slice(0, 10); const items = s.orders.filter(o => o.date === due && ['confirmed', 'production', 'ready', 'courier', 'done'].includes(o.status)); const used = items.reduce((v, o) => v + o.units, 0); return React.createElement("div", { className: "screen" },
-        this.heading('Производство', 'План по единицам, не по количеству заказов'),
+        this.heading('Кухня'),
         React.createElement("div", { className: "chips date-chips" }, dates.map(d => React.createElement("button", { key: d, className: date === d ? 'active' : '', onClick: () => this.setState({ date: d }) }, dateShort(d)))),
         React.createElement("div", { className: "load" },
             React.createElement("div", { className: "spread" },
-                React.createElement("span", { className: "eyebrow" }, "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0434\u043D\u044F"),
+                React.createElement("span", { className: "eyebrow" }, "Загрузка"),
                 React.createElement("span", { className: "small" },
-                    used,
-                    " / ",
-                    s.capacity,
-                    " \u0435\u0434.")),
+                    Math.max(0,s.capacity-used)+" ед. свободно")),
             React.createElement("div", { className: "big" },
-                Math.max(0, s.capacity - used),
-                React.createElement("span", null, " \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u0435\u0434\u0438\u043D\u0438\u0446")),
+                used,
+                React.createElement("span", null, " / "+s.capacity+" ед. занято")),
             React.createElement("div", { className: "bar" },
                 React.createElement("i", { style: { width: Math.min(100, used / s.capacity * 100) + '%' } })),
             React.createElement("p", null,
-                "\u0412\u044B\u0434\u0430\u0447\u0430 ",
+                "Выдача ",
                 dateLabel(due))),
         React.createElement("div", { className: "section-head" },
-            React.createElement("h2", null, "\u041F\u043B\u0430\u043D \u043F\u0440\u0438\u0433\u043E\u0442\u043E\u0432\u043B\u0435\u043D\u0438\u044F")),
+            React.createElement("h2", null, "Что готовить")),
         items.length ? items.map(o => React.createElement("button", { key: o.id, className: "line-row", onClick: () => this.openOrder(o.id) },
             React.createElement("span", { className: "icon-tile" },
                 o.qty,
-                "\u00D7"),
+                "×"),
             React.createElement("span", { className: "grow" },
                 React.createElement("strong", null, o.product),
                 React.createElement("small", null,
                     o.flavor,
-                    " \u00B7 ",
+                    " · ",
                     o.units,
-                    " \u0435\u0434.")),
-            React.createElement(Tag, { status: o.status }))) : React.createElement("div", { className: "empty" }, "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0445 \u0437\u0430\u043A\u0430\u0437\u043E\u0432 \u043D\u0435\u0442"),
+                    " ед.")),
+            React.createElement(Tag, { status: o.status }))) : React.createElement("div", { className: "empty" }, "Готовить пока нечего"),
         React.createElement("button", { className: "outline", onClick: () => this.go('calendar') },
             React.createElement(Icon, { name: "calendar" }),
-            " \u041A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044C \u0432\u044B\u0434\u0430\u0447\u0438")); }
+            " Календарь выдачи")); }
     catalog() {
         const s = this.state;
         const p = s.products.find(p => p.sku === s.selectedProduct);
@@ -428,40 +428,40 @@ class App extends React.Component {
             return React.createElement("div", { className: "screen" },
                 this.heading(p.name, p.format, 'catalog'),
                 React.createElement("div", { className: "detail" },
-                    React.createElement("span", { className: "eyebrow" }, "\u0426\u0435\u043D\u0430 \u0437\u0430 \u043F\u043E\u0437\u0438\u0446\u0438\u044E"),
+                    React.createElement("span", { className: "eyebrow" }, "Цена"),
                     s.priceEdit === p.sku ? React.createElement("div", { className: "inline-edit" },
                         React.createElement("input", { inputMode: "numeric", value: s.editPrice, onChange: (e) => this.setState({ editPrice: e.target.value }) }),
                         React.createElement("button", { className: "primary compact", onClick: () => { let n = Number(s.editPrice); if (!Number.isInteger(n) || n <= 0) {
                                 this.notify('Введите положительную цену');
                                 return;
-                            } this.setState((st) => ({ products: st.products.map((a) => a.sku === p.sku ? { ...a, price: n } : a), priceEdit: '' })); this.notify('Цена изменена в демо'); } }, "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C")) : React.createElement("div", { className: "spread" },
+                            } this.setState((st) => ({ products: st.products.map((a) => a.sku === p.sku ? { ...a, price: n } : a), priceEdit: '' })); this.notify('Цена изменена в демо'); } }, "Сохранить")) : React.createElement("div", { className: "spread" },
                         React.createElement("div", { className: "price" }, money(p.price)),
-                        React.createElement("button", { className: "text-btn", onClick: () => this.setState({ priceEdit: p.sku, editPrice: String(p.price) }) }, "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C")),
+                        React.createElement("button", { className: "text-btn", onClick: () => this.setState({ priceEdit: p.sku, editPrice: String(p.price) }) }, "Изменить")),
                     React.createElement("p", { className: "muted small" },
-                        "\u0412\u043A\u0443\u0441\u044B: ",
+                        "Вкусы: ",
                         p.flavors)),
                 React.createElement("div", { className: "section-head" },
-                    React.createElement("h2", null, "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438"),
+                    React.createElement("h2", null, "Фотографии"),
                     React.createElement("span", { className: "muted small" }, p.photos.length)),
                 React.createElement("input", { style: { display: 'none' }, type: "file", accept: "image/jpeg,image/png,image/webp", ref: (el) => this.input = el, onChange: this.handlePhoto }),
                 React.createElement("div", { className: "photo-grid" },
                     p.photos.map((src, i) => React.createElement("div", { className: "photo", key: i },
                         React.createElement("img", { src: src, alt: 'Фото ' + (i + 1) }),
                         React.createElement("div", { className: "photo-actions" },
-                            React.createElement("button", { onClick: () => this.choosePhoto(i) }, "\u0417\u0430\u043C\u0435\u043D\u0438\u0442\u044C"),
+                            React.createElement("button", { onClick: () => this.choosePhoto(i) }, "Заменить"),
                             React.createElement("button", { "aria-label": 'Удалить фото ' + (i + 1), onClick: () => this.removePhoto(p.sku, i) },
                                 React.createElement(Icon, { name: "trash", size: 17 }))))),
                     React.createElement("button", { className: "photo-add", onClick: () => this.choosePhoto(-1) },
                         React.createElement(Icon, { name: "plus", size: 28 }),
-                        React.createElement("span", null, "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0444\u043E\u0442\u043E"))),
-                React.createElement("p", { className: "hint" }, "\u041E\u0434\u043D\u0430 \u043F\u043E\u0437\u0438\u0446\u0438\u044F \u2014 \u043E\u0431\u0449\u0430\u044F \u0433\u0430\u043B\u0435\u0440\u0435\u044F. \u0424\u043E\u0442\u043E \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u043F\u0430\u043C\u044F\u0442\u0438 \u043F\u0440\u043E\u0442\u043E\u0442\u0438\u043F\u0430."));
+                        React.createElement("span", null, "Добавить фото"))),
+                React.createElement("p", { className: "hint" }, "Фото в демо не сохраняются после перезагрузки."));
         const groups = [['all', 'Все'], ['cup', 'Стаканы'], ['box', 'Ланчбоксы'], ['cake', 'Торты']];
         const items = s.products.filter(p => (s.group === 'all' || (s.group === 'cup' && p.sku.match(/^WA-0[1-6]$/)) || (s.group === 'cake' && p.sku.startsWith('WA-07')) || (s.group === 'box' && p.sku.startsWith('WA-08'))) && p.name.toLowerCase().includes(s.search.toLowerCase()));
         return React.createElement("div", { className: "screen" },
-            this.heading('Каталог', '13 позиций · фото и цены в одном месте', 'more'),
+            this.heading('Каталог', s.products.length+' позиций', 'more'),
             React.createElement("div", { className: "search" },
                 React.createElement(Icon, { name: "search", size: 18 }),
-                React.createElement("input", { value: s.search, onChange: (e) => this.setState({ search: e.target.value }), placeholder: "\u041D\u0430\u0439\u0442\u0438 \u0434\u0435\u0441\u0435\u0440\u0442" })),
+                React.createElement("input", { value: s.search, onChange: (e) => this.setState({ search: e.target.value }), placeholder: "Найти десерт" })),
             React.createElement("div", { className: "chips" }, groups.map(([v, l]) => React.createElement("button", { key: v, className: s.group === v ? 'active' : '', onClick: () => this.setState({ group: v }) }, l))),
             items.map(p => React.createElement("button", { className: "product-row", key: p.sku, onClick: () => this.openProduct(p.sku) },
                 p.photos[0] ? React.createElement("img", { className: "thumb", src: p.photos[0], alt: "" }) : React.createElement("span", { className: "thumb placeholder" },
@@ -470,9 +470,9 @@ class App extends React.Component {
                     React.createElement("strong", null, p.name),
                     React.createElement("small", null,
                         p.format,
-                        " \u00B7 ",
+                        " · ",
                         p.photos.length,
-                        " \u0444\u043E\u0442\u043E")),
+                        " фото")),
                 React.createElement("span", { className: "product-price" }, money(p.price)),
                 React.createElement(Icon, { name: "right", size: 14 }))));
     }
@@ -486,43 +486,43 @@ class App extends React.Component {
             React.createElement("h2", null, dateLabel(s.date)),
             React.createElement("p", null, [1, 3, 5].includes(dates.indexOf(s.date)) ? 'День выдачи · 12:00–19:00' : [0, 2, 4].includes(dates.indexOf(s.date)) ? 'День производства' : 'Выходной'),
             s.orders.filter(o => o.date === s.date && !['done', 'cancelled'].includes(o.status)).map(this.orderCard)),
-        React.createElement("p", { className: "hint" }, "\u041F\u043E\u043A\u0430\u0437\u0430\u043D\u0430 \u043E\u0434\u043D\u0430 \u0434\u0435\u043C\u043E\u043D\u0441\u0442\u0440\u0430\u0446\u0438\u043E\u043D\u043D\u0430\u044F \u043D\u0435\u0434\u0435\u043B\u044F. \u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u043E \u2014 \u041F\u043D, \u0421\u0440, \u041F\u0442; \u0432\u044B\u0434\u0430\u0447\u0430 \u2014 \u0412\u0442, \u0427\u0442, \u0421\u0431.")); }
-    more() { const items = [['calendar', 'Календарь', 'График и выдача'], ['catalog', 'Каталог и фотографии', 'Позиции, цены, изображения'], ['stock', 'Склад и закупки', 'Упаковка и остатки'], ['finance', 'Финансы', 'Оплаты и оборот'], ['clients', 'Клиенты', 'История заказов'], ['archive', 'Архив', 'Завершённые и отменённые'], ['settings', 'Настройки', 'Производство и доступ']]; return React.createElement("div", { className: "screen" },
-        this.heading('Управление'),
+        React.createElement("p", { className: "hint" }, "Показана одна демонстрационная неделя. Производство — Пн, Ср, Пт; выдача — Вт, Чт, Сб.")); }
+    more() { const items = [['calendar','Календарь'],['catalog','Каталог'],['stock','Упаковка'],['finance','Финансы'],['clients','Клиенты'],['archive','Архив'],['settings','Настройки']]; return React.createElement("div", { className: "screen" },
+        this.heading('Ещё'),
         React.createElement("div", { className: "menu-list" }, items.map(([page, name, desc]) => React.createElement("button", { className: "line-row", key: page, onClick: () => this.go(page) },
             React.createElement("span", { className: "icon-tile" },
                 React.createElement(Icon, { name: page === 'finance' ? 'wallet' : page === 'clients' ? 'users' : page })),
             React.createElement("span", { className: "grow" },
                 React.createElement("strong", null, name),
-                React.createElement("small", null, desc)),
+                desc && React.createElement("small", null, desc)),
             React.createElement(Icon, { name: "right", size: 16 }))))); }
     stock() { const s = this.state; return React.createElement("div", { className: "screen" },
-        this.heading('Склад и закупки', 'Упаковка', 'more'),
+        this.heading('Упаковка', null, 'more'),
         s.stocks.map((p, i) => React.createElement("div", { className: "stock-row", key: i },
             React.createElement("div", { className: "spread" },
                 React.createElement("strong", null, p.name),
-                React.createElement("span", { className: "tag sand" }, p.qty < p.min ? 'Купить ' + (p.min - p.qty) : 'Достаточно')),
+                React.createElement("span", { className: p.qty<p.min?'stock-needed':'stock-enough' }, p.qty<p.min?'Докупить '+(p.min-p.qty)+' шт.':'Достаточно')),
             React.createElement("div", { className: "spread" },
                 React.createElement("span", { className: "muted small" },
-                    "\u041E\u0441\u0442\u0430\u0442\u043E\u043A ",
+                    "Осталось ",
                     p.qty,
-                    " \u00B7 \u043C\u0438\u043D\u0438\u043C\u0443\u043C ",
+                    " шт. · минимум ",
                     p.min),
-                s.stockEdit !== i && React.createElement("button", { className: "text-btn", onClick: () => this.setState({ stockEdit: i, stockValue: String(p.qty) }) }, "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C")),
+                s.stockEdit !== i && React.createElement("button", { className: "text-btn", onClick: () => this.setState({ stockEdit: i, stockValue: String(p.qty) }) }, "Изменить")),
             s.stockEdit === i && React.createElement("div", { className: "inline-edit" },
                 React.createElement("input", { inputMode: "numeric", value: s.stockValue, onChange: (e) => this.setState({ stockValue: e.target.value }) }),
                 React.createElement("button", { className: "primary compact", onClick: () => { let n = Number(s.stockValue); if (n < 0 || !Number.isInteger(n))
-                        return this.notify('Введите целое число от 0'); this.setState((st) => ({ stocks: st.stocks.map((x, j) => i === j ? { ...x, qty: n } : x), stockEdit: -1 })); this.notify('Остаток изменён в демо'); } }, "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C"))))); }
+                        return this.notify('Введите целое число от 0'); this.setState((st) => ({ stocks: st.stocks.map((x, j) => i === j ? { ...x, qty: n } : x), stockEdit: -1 })); this.notify('Остаток изменён в демо'); } }, "Сохранить"))))); }
     finance() { let paid = this.state.orders.filter(o => o.paid && !['cancelled'].includes(o.status)); return React.createElement("div", { className: "screen" },
-        this.heading('Финансы', 'Демонстрационные оплаты', 'more'),
+        this.heading('Финансы', null, 'more'),
         React.createElement("div", { className: "load" },
-            React.createElement("span", { className: "eyebrow" }, "\u041F\u043E\u043B\u0443\u0447\u0435\u043D\u043E \u0432 \u0434\u0435\u043C\u043E"),
+            React.createElement("span", { className: "eyebrow" }, "Оплачено"),
             React.createElement("div", { className: "big" }, money(paid.reduce((s, o) => s + o.total, 0))),
             React.createElement("p", null,
                 paid.length,
-                " \u043E\u043F\u043B\u0430\u0447\u0435\u043D\u043D\u044B\u0445 \u0437\u0430\u043A\u0430\u0437\u0430")),
+                " оплаченных заказа")),
         paid.map(this.orderCard),
-        React.createElement("p", { className: "hint" }, "\u042D\u0442\u043E \u0441\u0443\u043C\u043C\u0430 \u043E\u043F\u043B\u0430\u0442, \u043D\u0435 \u043F\u0440\u0438\u0431\u044B\u043B\u044C. \u0424\u0438\u043D\u0430\u043D\u0441\u043E\u0432\u0430\u044F \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0446\u0438\u044F \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E.")); }
+        React.createElement("p", { className: "hint" }, "Это сумма оплат, не прибыль. Финансовая калькуляция остаётся отдельно.")); }
     archive() { return React.createElement("div", { className: "screen" },
         this.heading('Архив', 'Завершённые и отменённые заказы', 'more'),
         this.state.orders.filter(o => ['done', 'cancelled'].includes(o.status)).map(this.orderCard)); }
@@ -534,31 +534,31 @@ class App extends React.Component {
             React.createElement("span", { className: "grow" },
                 React.createElement("strong", null, o.customer),
                 React.createElement("small", null,
-                    "\u0417\u0430\u043A\u0430\u0437 \u2116 ",
+                    "Заказ № ",
                     o.id)),
             React.createElement(Icon, { name: "right", size: 16 })))); }
     settings() { return React.createElement("div", { className: "screen" },
         this.heading('Настройки', 'Демонстрационный режим', 'more'),
         React.createElement("div", { className: "detail" },
-            React.createElement("h2", null, "\u0414\u043D\u0435\u0432\u043D\u0430\u044F \u043C\u043E\u0449\u043D\u043E\u0441\u0442\u044C"),
+            React.createElement("h2", null, "Лимит на день"),
             React.createElement("div", { className: "spread" },
                 React.createElement("span", null,
                     this.state.capacity,
-                    " \u0435\u0434\u0438\u043D\u0438\u0446"),
+                    " единиц"),
                 React.createElement("div", { className: "stepper" },
-                    React.createElement("button", { onClick: () => this.setState((s) => ({ capacity: Math.max(1, s.capacity - 1) })) }, "\u2212"),
+                    React.createElement("button", { onClick: () => this.setState((s) => ({ capacity: Math.max(1, s.capacity - 1) })) }, "−"),
                     React.createElement("button", { onClick: () => this.setState((s) => ({ capacity: Math.min(30, s.capacity + 1) })) }, "+")))),
         React.createElement("div", { className: "detail" },
-            React.createElement("h2", null, "\u0410\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430\u0442\u043E\u0440\u044B"),
-            React.createElement("p", null, "\u0410\u0434\u043C\u0438\u043D 1 \u0438 \u0410\u0434\u043C\u0438\u043D 2 \u00B7 \u0440\u0430\u0432\u043D\u044B\u0435 \u043F\u0440\u0430\u0432\u0430"),
-            React.createElement("p", { className: "hint" }, "\u0412 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u0432\u0435\u0440\u0441\u0438\u0438 \u0434\u043E\u0441\u0442\u0443\u043F \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442\u0441\u044F \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435. \u041F\u0440\u043E\u0442\u043E\u0442\u0438\u043F \u043D\u0435 \u0430\u0432\u0442\u043E\u0440\u0438\u0437\u043E\u0432\u0430\u043D \u0432 Telegram.")),
-        React.createElement("button", { className: "outline", onClick: () => { this.setState({ orders: orders.map(o => ({ ...o })), products: products.map(p => ({ ...p, photos: [] })), stocks: stocks.map(s => ({ ...s })), capacity: 10 }); this.notify('Демо сброшено'); } }, "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0434\u0435\u043C\u043E\u0434\u0430\u043D\u043D\u044B\u0435")); }
-    render() { let p = this.state.page; const nav = [['home', 'Главная', 'home'], ['orders', 'Заказы', 'orders'], ['production', 'Производство', 'production'], ['more', 'Ещё', 'more']]; let current = ['home', 'orders', 'production'].includes(p) ? p : 'more'; const methods = { home: () => this.home(), orders: () => this.ordersPage(), production: () => this.production(), more: () => this.more(), catalog: () => this.catalog(), calendar: () => this.calendar(), stock: () => this.stock(), finance: () => this.finance(), archive: () => this.archive(), clients: () => this.clients(), settings: () => this.settings() }; return React.createElement("div", { className: "app" },
+            React.createElement("h2", null, "Администраторы"),
+            React.createElement("p", null, "Админ 1 и Админ 2 · равные права"),
+            React.createElement("p", { className: "hint" }, "В рабочей версии доступ проверяется на сервере. Прототип не авторизован в Telegram.")),
+        React.createElement("button", { className: "outline", onClick: () => { this.setState({ orders: orders.map(o => ({ ...o })), products: products.map(p => ({ ...p, photos: [] })), stocks: stocks.map(s => ({ ...s })), capacity: 10 }); this.notify('Демо сброшено'); } }, "Сбросить демоданные")); }
+    render() { let p = this.state.page; const nav = [['home', 'Главная', 'home'], ['orders', 'Заказы', 'orders'], ['production', 'Кухня', 'production'], ['more', 'Ещё', 'more']]; let current = ['home', 'orders', 'production'].includes(p) ? p : 'more'; const methods = { home: () => this.home(), orders: () => this.ordersPage(), production: () => this.production(), more: () => this.more(), catalog: () => this.catalog(), calendar: () => this.calendar(), stock: () => this.stock(), finance: () => this.finance(), archive: () => this.archive(), clients: () => this.clients(), settings: () => this.settings() }; return React.createElement("div", { className: "app" },
         React.createElement("header", null,
             React.createElement("div", { className: "wordmark" },
                 "L U L U",
                 React.createElement("small", null, "BAKERY")),
-            React.createElement("span", { className: "demo" }, "DEMO")),
+            React.createElement("span", { className: "demo" }, "ДЕМО")),
         React.createElement("main", null, methods[p]()),
         this.state.toast && React.createElement("div", { className: "toast", role: "status" },
             React.createElement(Icon, { name: "check", size: 17 }),
