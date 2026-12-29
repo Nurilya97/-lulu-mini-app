@@ -4,10 +4,11 @@ const API_BASE = "https://ihmmpqreojozglozfznc.supabase.co/functions/v1/mini-app
 const REFRESH_INTERVAL_MS = 15000;
 
 class RequestError extends Error {
-  constructor(status, code) {
+  constructor(status, code, reference) {
     super(code || "request_failed");
     this.status = status;
     this.code = code;
+    this.reference = reference;
   }
 }
 
@@ -27,7 +28,7 @@ export function createTestClient({ fetcher = fetch } = {}) {
       signal,
     });
     const payload = await response.json();
-    if (!response.ok) throw new RequestError(response.status, payload?.error);
+    if (!response.ok) throw new RequestError(response.status, payload?.error, payload?.request_reference);
     return payload;
   }
 
@@ -177,6 +178,14 @@ export function createTestDashboard(React) {
         }
       } catch (error) {
         if (controller.signal.aborted) return;
+        if (error.code === "approval_required" && /^[a-f0-9]{32}$/.test(error.reference ?? "")) {
+          this.setState({
+            model: null,
+            message: "Telegram подтвердил вход. Скопируйте номер заявки в чат, где подключаете пульт.",
+            reference: error.reference,
+          });
+          return;
+        }
         this.setState({ model: null, message: failureMessage(error) });
         if (error.status === 401 || error.status === 403 || error.code === "snapshot_disabled") {
           this.lock(failureMessage(error));
@@ -215,7 +224,7 @@ export function createTestDashboard(React) {
     }
 
     render() {
-      const { model, view, message } = this.state;
+      const { model, view, message, reference } = this.state;
       const tabs = [...Object.keys(views), "Финансы"];
       const rows = !model ? [] : view === "Финансы" ? this.finance(model) : views[view](model);
       return E("main", null, E("div", { className: "screen" },
@@ -224,7 +233,10 @@ export function createTestDashboard(React) {
           E("h1", null, "Тестовый пульт"),
           E("p", { className: "hint" }, "Только чтение"),
         ),
-        message && E("p", { className: "detail", role: "status" }, message),
+        message && E("div", { className: "detail", role: "status" },
+          E("p", null, message),
+          reference && E("code", { style: { overflowWrap: "anywhere", userSelect: "text" } }, reference),
+        ),
         model && E("div", { className: "chips" }, tabs.map(tab => E("button", {
           key: tab, className: tab === view ? "active" : "", "aria-pressed": tab === view,
           onClick: () => this.setState({ view: tab }),
