@@ -317,7 +317,17 @@ class App extends React.Component {
         this.go = (page) => { this.setState({ page, selectedOrder: '', selectedProduct: '', filter: 'all', search: '', group: 'all', priceEdit: '', stockEdit: -1 }); window.scrollTo(0, 0); };
         this.openOrder = (id) => { this.setState({ selectedOrder: id, page: 'orders' }); window.scrollTo(0, 0); };
         this.openProduct = (sku) => { this.setState({ selectedProduct: sku, page: 'catalog', priceEdit: '' }); window.scrollTo(0, 0); };
-        this.updateOrder = (id, status) => { this.setState((s) => ({ orders: s.orders.map((o) => o.id === id ? { ...o, status, paid: o.paid || status === 'confirmed' } : o) })); this.notify('Статус обновлён · только демо'); };
+        this.updateOrder = (id,status) => {
+            const s=this.state,o=s.orders.find(o=>o.id===id);
+            if(!o)return;
+            if(o.status==='review'&&status==='payment'){
+                const d=shiftDay(o.date,-1);
+                if(o.date<today||!isOpen(s,o.date))return this.notify('Дата закрыта для новых заказов');
+                if(loadFor(s.orders,d)+o.units>limitFor(s,d))return this.notify('Недостаточно свободных единиц');
+            }
+            this.setState(st=>({orders:st.orders.map(o=>o.id===id?{...o,status,paid:o.paid||status==='confirmed'}:o)}));
+            this.notify('Статус обновлён · только демо');
+        };
         this.handlePhoto = (e) => { var _a; const file = (_a = e.target.files) === null || _a === void 0 ? void 0 : _a[0]; if (!file)
             return; if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
             this.notify('Выберите JPEG, PNG или WebP до 8 МБ');
