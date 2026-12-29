@@ -283,7 +283,7 @@ return sg}"object"===typeof exports&&"undefined"!==typeof module?module.exports=
  const webApp=typeof window!=="undefined"&&window.Telegram&&window.Telegram.WebApp;
  if(!webApp)return "Telegram SDK не загружен";
  if(typeof webApp.initData!=="string"||!webApp.initData.trim())return "Данные запуска отсутствуют";
- return "Данные запуска получены · серверная проверка ещё не подключена";
+ return "Данные запуска получены";
 }
 function initializeTelegram() {
  const webApp=typeof window!=="undefined"&&window.Telegram&&window.Telegram.WebApp;
@@ -845,6 +845,12 @@ class App extends React.Component {
         const plural=n=>n%100>=11&&n%100<=14?'заказов':n%10===1?'заказ':n%10>=2&&n%10<=4?'заказа':'заказов';
         return E('div',{className:'screen'},this.heading('Клиенты',null,'more'),groups.map(g=>E('button',{key:g.key,className:'line-row',onClick:()=>this.setState({selectedClient:g.key})},E('span',{className:'icon-tile'},E(Icon,{name:'users'})),E('span',{className:'grow'},E('strong',null,g.name),E('small',null,g.orders.length+' '+plural(g.orders.length))),E(Icon,{name:'right',size:16}))));
     }
+    openTestDashboard() {
+        this.go('test');
+        import('./test-dashboard.mjs').then(module => {
+            this.setState({ testDashboard: module.createTestDashboard(React) });
+        }).catch(() => this.setState({ testDashboardError: true }));
+    }
     settings() { return React.createElement("div", { className: "screen" },
         this.heading('Настройки', 'Демонстрационный режим', 'more'),
         React.createElement("div", { className: "detail" },
@@ -858,15 +864,26 @@ class App extends React.Component {
                     React.createElement("button", { onClick: () => this.setState((s) => ({ capacity: Math.min(30, s.capacity + 1) })) }, "+")))),
         React.createElement("div", { className: "detail" },
             React.createElement("h2", null, "Администраторы"),
-            React.createElement("p", null, "Админ 1 и Админ 2 · равные права"),
-            React.createElement("p", { className: "hint" }, telegramConnectionStatus())),
+            React.createElement("p", null, "Три администратора · равные права"),
+            React.createElement("p", { className: "hint" }, telegramConnectionStatus()),
+            window.Telegram?.WebApp?.initData && React.createElement("button", {
+                className: "outline", onClick: () => this.openTestDashboard()
+            }, "Тестовый пульт")),
         React.createElement("button", { className: "outline", onClick: () => { this.setState({ orders: orders.map(o => ({ ...o })), products: products.map(p => ({ ...p, photos: [] })), stocks: stocks.map(s => ({ ...s })), capacity: 10, dayLimits: {}, closed: [], date: nextProduction, changePanel:'', changeDate:'', changeReason:'',receipts:demoReceipts(),chats:demoChats(),notices:demoNotifications(),chatId:'',chatFilter:'all',draft:'',receiptOpen:false,bankChecked:false,rejectReceipt:false,rejectReason:'',productDraft:null,manual:null }); this.notify('Демо сброшено'); } }, "Сбросить демоданные")); }
-    render() { let p = this.state.page; const nav = [['home', 'Главная', 'home'], ['orders', 'Заказы', 'orders'], ['production', 'Кухня', 'production'], ['chats','Чаты','chats'], ['more', 'Ещё', 'more']]; let current = ['home', 'orders', 'production','chats'].includes(p) ? p : 'more'; const methods = { home: () => this.home(), orders: () => this.ordersPage(), production: () => this.production(), more: () => this.more(), catalog: () => this.catalog(), calendar: () => this.calendar(), stock: () => this.stock(), finance: () => this.finance(), archive: () => this.archive(), clients: () => this.clients(), settings: () => this.settings(), chats:()=>this.chatsPage(), notifications:()=>this.notifications() }; return React.createElement("div", { className: "app" },
+    render() { let p = this.state.page;
+        if (p === 'test') {
+            const E = React.createElement, Dashboard = this.state.testDashboard;
+            if (Dashboard) return E(Dashboard, { onBack: () => this.go('settings') });
+            return E('main', null, E('div', { className: 'screen' },
+                E('button', { className: 'back', onClick: () => this.go('settings') }, '‹ Настройки'),
+                E('p', { role: 'status' }, this.state.testDashboardError ? 'Тестовый пульт временно недоступен.' : 'Загружаем тестовый пульт…')));
+        }
+        const nav = [['home', 'Главная', 'home'], ['orders', 'Заказы', 'orders'], ['production', 'Кухня', 'production'], ['chats','Чаты','chats'], ['more', 'Ещё', 'more']]; let current = ['home', 'orders', 'production','chats'].includes(p) ? p : 'more'; const methods = { home: () => this.home(), orders: () => this.ordersPage(), production: () => this.production(), more: () => this.more(), catalog: () => this.catalog(), calendar: () => this.calendar(), stock: () => this.stock(), finance: () => this.finance(), archive: () => this.archive(), clients: () => this.clients(), settings: () => this.settings(), chats:()=>this.chatsPage(), notifications:()=>this.notifications() }; return React.createElement("div", { className: "app" },
         React.createElement("header", null,
             React.createElement("div", { className: "wordmark" },
                 "L U L U",
                 React.createElement("small", null, "BAKERY")),
-            React.createElement("div",{className:"header-tools"},React.createElement("span",{className:"demo"},"ДЕМО · 0.8.10"),React.createElement("button",{className:"bell-button","aria-label":"Уведомления",onClick:()=>this.go("notifications")},React.createElement(Icon,{name:"bell",size:24}),this.state.notices.some(n=>n.unread)&&React.createElement("span",{className:"notice-count"},this.state.notices.filter(n=>n.unread).length)))),
+            React.createElement("div",{className:"header-tools"},React.createElement("span",{className:"demo"},"ДЕМО · 0.8.11"),React.createElement("button",{className:"bell-button","aria-label":"Уведомления",onClick:()=>this.go("notifications")},React.createElement(Icon,{name:"bell",size:24}),this.state.notices.some(n=>n.unread)&&React.createElement("span",{className:"notice-count"},this.state.notices.filter(n=>n.unread).length)))),
         React.createElement("main", null, methods[p]()),
         this.state.toast && React.createElement("div", { className: "toast", role: "status" },
             React.createElement(Icon, { name: "check", size: 17 }),
