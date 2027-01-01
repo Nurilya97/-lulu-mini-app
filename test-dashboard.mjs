@@ -1,6 +1,8 @@
 import { financeMonth, projectSnapshot } from "./test-snapshot-projection.mjs";
 
 const API_BASE = "https://ihmmpqreojozglozfznc.supabase.co/functions/v1/mini-app-test";
+const DEFAULT_API_BASE = new URL(import.meta.url).pathname.startsWith("/lulu-booking-qa/")
+  ? "/functions/v1/mini-app-test" : API_BASE;
 const REFRESH_INTERVAL_MS = 15000;
 
 class RequestError extends Error {
@@ -12,12 +14,13 @@ class RequestError extends Error {
   }
 }
 
-export function createTestClient({ fetcher = fetch } = {}) {
+export function createTestClient({ fetcher = fetch, apiBase = DEFAULT_API_BASE } = {}) {
   let session = null;
   let expiresAt = 0;
+  let bookingEnabled = false;
 
   async function post(route, contentType, body, signal) {
-    const response = await fetcher(`${API_BASE}/${route}`, {
+    const response = await fetcher(`${apiBase}/${route}`, {
       method: "POST",
       headers: { "Content-Type": contentType },
       credentials: "omit",
@@ -35,11 +38,20 @@ export function createTestClient({ fetcher = fetch } = {}) {
   function clear() {
     session = null;
     expiresAt = 0;
+    bookingEnabled = false;
+  }
+
+  function requireSession() {
+    if (!session || Date.now() >= expiresAt) {
+      clear();
+      throw new RequestError(401, "invalid_session");
+    }
   }
 
   return {
     clear,
     expiresAt: () => expiresAt,
+    bookingEnabled: () => bookingEnabled,
     async authenticate(initData, signal) {
       clear();
       const payload = await post("session", "application/json", JSON.stringify({ init_data: initData }), signal);
@@ -51,14 +63,22 @@ export function createTestClient({ fetcher = fetch } = {}) {
       if (signal?.aborted) return false;
       session = payload.session;
       expiresAt = payload.expires_at * 1000;
+      bookingEnabled = payload.booking_enabled === true;
       return payload.snapshot_enabled;
     },
     async snapshot(signal) {
-      if (!session || Date.now() >= expiresAt) {
-        clear();
-        throw new RequestError(401, "invalid_session");
-      }
+      requireSession();
       return projectSnapshot(await post("snapshot", "text/plain", session, signal));
+    },
+    async bookingState(signal) {
+      requireSession();
+      if (!bookingEnabled) throw new RequestError(403, "access_denied");
+      return await post("booking-state", "text/plain", session, signal);
+    },
+    async bookingAction(command, signal) {
+      requireSession();
+      if (!bookingEnabled) throw new RequestError(403, "access_denied");
+      return await post("booking-action", "application/json", JSON.stringify({ session, command }), signal);
     },
   };
 }
@@ -78,6 +98,14 @@ const yyyyMm = () => {
   }).formatToParts();
   return parts.find(part => part.type === "year").value + "-" + parts.find(part => part.type === "month").value;
 };
+
+const actionLabels = {
+  reserve: "Создать заказ и бронь", expire: "Проверить истечение брони",
+  verify_payment: "Подтвердить тестовую оплату", offer_date: "Предложить перенос",
+  accept_date: "Принять тестовое согласие клиента", cancel: "Отменить или запросить отмену",
+  confirm_refund: "Подтвердить тестовый возврат",
+};
+const scenarioLabels = { paid: "Оплата и возврат", late: "Поздняя оплата и перенос", unpaid: "Отмена без оплаты" };
 
 export function createTestDashboard(React) {
   const E = React.createElement;
@@ -109,7 +137,8 @@ export function createTestDashboard(React) {
     constructor(props) {
       super(props);
       this.client = createTestClient();
-      this.state = { model: null, message: "Проверяем вход через Telegram…", view: "Заказы", month: yyyyMm() };
+      this.state = { model: null, message: "Проверяем вход через Telegram…", view: "Заказы", month: yyyyMm(),
+        booking: null, reasons: {}, actionMessage: "", busy: false };
     }
 
     componentDidMount() {
@@ -123,6 +152,7 @@ export function createTestDashboard(React) {
       clearTimeout(this.refreshTimer);
       clearTimeout(this.expiryTimer);
       this.active?.abort();
+      this.writing?.abort();
       this.client.clear();
     }
 
@@ -135,11 +165,13 @@ export function createTestDashboard(React) {
       clearTimeout(this.refreshTimer);
       clearTimeout(this.expiryTimer);
       this.active?.abort();
-      this.setState({ model: null, message });
+      this.writing?.abort();
+      this.pending = null;
+      this.setState({ model: null, booking: null, reasons: {}, actionMessage: "", message });
     }
 
     async request(authenticate) {
-      if (this.active || (!authenticate && document.hidden)) return;
+      if (this.active || this.writing || (!authenticate && document.hidden)) return;
       clearTimeout(this.refreshTimer);
       const controller = new AbortController();
       this.active = controller;
@@ -172,8 +204,9 @@ export function createTestDashboard(React) {
         }
 
         const model = await this.client.snapshot(controller.signal);
+        const booking = this.client.bookingEnabled() ? await this.client.bookingState(controller.signal) : null;
         if (!controller.signal.aborted) {
-          this.setState({ model, message: "" });
+          this.setState({ model, booking, message: "" });
           scheduleRefresh = true;
         }
       } catch (error) {
@@ -205,6 +238,63 @@ export function createTestDashboard(React) {
       }
     }
 
+    async runBookingAction(item) {
+      if (this.writing) return;
+      this.active?.abort();
+      clearTimeout(this.refreshTimer);
+      const controller = new AbortController();
+      this.writing = controller;
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      const reason = this.state.reasons[item.id]?.trim();
+      const action = { case_id: item.id, step: item.step, action: item.next_action,
+        ...(item.next_action === "cancel" ? { reason } : {}) };
+      const identity = JSON.stringify(action);
+      if (this.pending?.identity !== identity) this.pending = { identity, id: crypto.randomUUID() };
+      this.setState({ busy: true, actionMessage: "" });
+      try {
+        const result = await this.client.bookingAction({ ...action, action_id: this.pending.id }, controller.signal);
+        this.pending = null;
+        this.setState({ actionMessage: result.replay ? "Действие уже учтено." : "Действие выполнено." });
+      } catch (error) {
+        if (error.status === 401 || error.status === 403 || error.code === "snapshot_disabled") {
+          this.lock(failureMessage(error));
+        } else {
+          if (error.status === 409) this.pending = null;
+          if (!this.unmounted) this.setState({
+            actionMessage: error.status === 409 ? "Состояние обновилось. Проверьте текущий шаг." :
+              "Не удалось подтвердить результат. Обновите данные перед повтором.",
+          });
+        }
+      } finally {
+        clearTimeout(timeout);
+        this.writing = null;
+        if (!this.unmounted) {
+          this.setState({ busy: false });
+          if (this.client.expiresAt()) this.refreshTimer = setTimeout(() => void this.request(false), 100);
+        }
+      }
+    }
+
+    bookingControls() {
+      const { booking, reasons, actionMessage, busy } = this.state;
+      if (!booking) return null;
+      return E("section", { className: "detail" },
+        E("h2", null, "Проверка действий Booking V2"),
+        actionMessage && E("p", { role: "status" }, actionMessage),
+        booking.cases.map(item => E("div", { key: item.id, className: "detail" },
+          E("strong", null, scenarioLabels[item.scenario]),
+          item.order_status && E("p", null, [item.order_status, item.pickup_date].filter(Boolean).join(" · ")),
+          item.next_action === "cancel" && E("label", { className: "form-field" }, E("span", null, "Причина"),
+            E("input", { className: "action-select", maxLength: 240, value: reasons[item.id] ?? "",
+              onChange: event => this.setState({ reasons: { ...reasons, [item.id]: event.target.value } }) })),
+          item.next_action && E("button", { className: "outline",
+            disabled: busy || (item.next_action === "cancel" && !reasons[item.id]?.trim()),
+            onClick: () => void this.runBookingAction(item),
+          }, actionLabels[item.next_action]),
+        )),
+      );
+    }
+
     finance(model) {
       const report = financeMonth(model, this.state.month);
       const orders = new Map(model.orders.map(order => [order.id, order.number]));
@@ -231,7 +321,7 @@ export function createTestDashboard(React) {
         E("div", { className: "heading" },
           E("button", { className: "back", onClick: this.props.onBack }, "‹ Настройки"),
           E("h1", null, "Тестовый пульт"),
-          E("p", { className: "hint" }, "Только чтение"),
+          E("p", { className: "hint" }, this.client.bookingEnabled() ? "Изолированный тест Booking V2" : "Только чтение"),
         ),
         message && E("div", { className: "detail", role: "status" },
           E("p", null, message),
@@ -241,6 +331,7 @@ export function createTestDashboard(React) {
           key: tab, className: tab === view ? "active" : "", "aria-pressed": tab === view,
           onClick: () => this.setState({ view: tab }),
         }, tab))),
+        model && view === "Заказы" && this.bookingControls(),
         model && E("div", { className: "cards" }, rows.length ? rows : E("div", { className: "empty" }, "Нет записей")),
       ));
     }
